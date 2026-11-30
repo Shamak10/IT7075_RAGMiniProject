@@ -22,6 +22,7 @@ Built with help from an AI coding assistant (Claude Code). It is disclosed in th
 
 ## Signatures
 
-Partner A: ______________________  Date: __________
-
-Partner B: ______________________  Date: __________
+Partner A: Dharmin Patel
+Date: December 04, 2026
+Partner B: Shamak Patel
+Date: December 04, 2026
