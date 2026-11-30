@@ -1,0 +1,16 @@
+finding,top course entry,similarity,CVE a naive RAG would attach,right answer (v2 KB)
+Outdated ProFTPD 1.3.1 FTP server,ProFTPD 1.3.5,0.63,CVE-2015-3306,"CVE-2008-4242, CVE-2011-4130"
+End-of-life MySQL 5.0.51a-3ubuntu5 database server,MySQL 5.5,0.52,CVE-2012-2122,CVE-2009-2446
+FTP on port 21 offers no TLS: logins cross the network in cleart,vsftpd 2.3.4,0.43,CVE-2011-2523,no CVE (CWE only)
+Anonymous FTP login allowed on port 21,vsftpd 2.3.4,0.54,CVE-2011-2523,CVE-1999-0497
+FTP on port 2121 offers no TLS: logins cross the network in clea,vsftpd 2.3.4,0.44,CVE-2011-2523,no CVE (CWE only)
+SMB on port 1445 accepts an anonymous null session and lists 5 s,Samba 3.5.0,0.46,CVE-2017-7494,no CVE (CWE only)
+Share(s) readable without credentials: tmp,Samba 3.5.0,0.43,CVE-2017-7494,no CVE (CWE only)
+Samba 3.0.20-Debian is in the 'username map script' command-inje,Samba 3.5.0,0.52,CVE-2017-7494,CVE-2007-2447
+SMB message signing not required on port 1445,Microsoft SMBv1,0.43,CVE-2017-0144,no CVE (CWE only)
+TLS on port 25 only negotiates deprecated TLSv1,OpenSSL 1.0.1,0.47,CVE-2014-0160,no CVE (CWE only)
+TLS certificate on port 25 expired,OpenSSL 1.0.1,0.42,CVE-2014-0160,no CVE (CWE only)
+TLS certificate on port 25 uses a 1024-bit RSA key,OpenSSL 1.0.1,0.42,CVE-2014-0160,no CVE (CWE only)
+TLS on port 5432 only negotiates deprecated TLSv1,OpenSSL 1.0.1,0.47,CVE-2014-0160,no CVE (CWE only)
+TLS certificate on port 5432 expired,OpenSSL 1.0.1,0.42,CVE-2014-0160,no CVE (CWE only)
+TLS certificate on port 5432 uses a 1024-bit RSA key,OpenSSL 1.0.1,0.41,CVE-2014-0160,no CVE (CWE only)

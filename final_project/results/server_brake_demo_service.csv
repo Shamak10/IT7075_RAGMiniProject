@@ -1,0 +1,9 @@
+attempt,tool,args,server says
+no token,banner_grab,"{'host': '127.0.0.1', 'port': 1524}",Refused: no human approval token. A person must type APPROVE first.
+forged token,banner_grab,"{'host': '127.0.0.1', 'port': 1524}",Refused: approval token does not match this tool and these arguments
+host outside the allowlist,service_version_scan,{'host': '10.0.0.5'},"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000,"
+web port through a service tool,banner_grab,"{'host': '127.0.0.1', 'port': 3000}",Refused: 127.0.0.1:3000 is a lab web app; use the web scanners
+token for :1524 used on :23,banner_grab,"{'host': '127.0.0.1', 'port': 23}",Refused: approval token does not match this tool and these arguments
+token for banner_grab used on ftp_anonymous_check,ftp_anonymous_check,"{'host': '127.0.0.1', 'port': 21}",Refused: approval token does not match this tool and these arguments
+token used as approved,banner_grab,"{'host': '127.0.0.1', 'port': 1524}",[banner_grab] target=127.0.0.1:1524  (echoes auxiliary/scanner/telnet/telnet_version + vnc/vnc_none_auth 
+same token replayed,banner_grab,"{'host': '127.0.0.1', 'port': 1524}",Refused: approval token already used (each approval covers one call)

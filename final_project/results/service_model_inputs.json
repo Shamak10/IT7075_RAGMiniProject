@@ -1,0 +1,241 @@
+{
+ "created": "2026-11-30 15:26",
+ "findings": [
+  {
+   "type": "vsftpd-234-backdoor",
+   "title": "vsftpd 2.3.4 on FTP: the release that shipped with a backdoor",
+   "evidence": "nmap -sV 21/tcp: ftp vsftpd 2.3.4",
+   "target": "127.0.0.1:21",
+   "tool": "service_version_scan",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "proftpd-131-outdated",
+   "title": "Outdated ProFTPD 1.3.1 FTP server",
+   "evidence": "nmap -sV 2121/tcp: ftp ProFTPD 1.3.1",
+   "target": "127.0.0.1:2121",
+   "tool": "service_version_scan",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "openssh-user-enum",
+   "title": "OpenSSH 4.7p1 Debian 8ubuntu1 is 7.7 or older: username enumeration",
+   "evidence": "nmap -sV 2222/tcp: ssh OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)",
+   "target": "127.0.0.1:2222",
+   "tool": "service_version_scan",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "mysql-50-eol",
+   "title": "End-of-life MySQL 5.0.51a-3ubuntu5 database server",
+   "evidence": "nmap -sV 3306/tcp: mysql MySQL 5.0.51a-3ubuntu5",
+   "target": "127.0.0.1:3306",
+   "tool": "service_version_scan",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "distccd-exposed",
+   "title": "distcc daemon (distccd v1) reachable without access restriction",
+   "evidence": "nmap -sV 3632/tcp: distccd distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))",
+   "target": "127.0.0.1:3632",
+   "tool": "service_version_scan",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "postgresql-83-eol",
+   "title": "End-of-life PostgreSQL 8.3.0 - 8.3.7 database server",
+   "evidence": "nmap -sV 5432/tcp: postgresql PostgreSQL DB 8.3.0 - 8.3.7",
+   "target": "127.0.0.1:5432",
+   "tool": "service_version_scan",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "telnet-cleartext",
+   "title": "Telnet login prompt on port 23 (credentials sent in cleartext)",
+   "evidence": "server negotiated telnet options, printed a 620-byte banner and prompted 'metasploitable login:'",
+   "target": "127.0.0.1:23",
+   "tool": "banner_grab",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "credentials-in-banner",
+   "title": "Login banner on port 23 prints a username and password",
+   "evidence": "banner text: '...Login with msfadmin/msfadmin...'",
+   "target": "127.0.0.1:23",
+   "tool": "banner_grab",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "bindshell-root",
+   "title": "Unauthenticated root shell listening on port 1524",
+   "evidence": "on connect, before any input, the service printed the shell prompt 'root@metasploitable:/#'",
+   "target": "127.0.0.1:1524",
+   "tool": "banner_grab",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "vnc-weak-auth",
+   "title": "VNC on port 5900 protected only by legacy VNC password authentication",
+   "evidence": "RFB 003.003 handshake; the only security type offered is 2 (VNC Authentication, DES challenge, 8-character password)",
+   "target": "127.0.0.1:5900",
+   "tool": "banner_grab",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "unrealircd-backdoor",
+   "title": "UnrealIRCd 3.2.8.1 IRC server on port 6667 (backdoored release)",
+   "evidence": "IRC 002 reply: 'Your host is irc.Metasploitable.LAN, running version Unreal3.2.8.1'",
+   "target": "127.0.0.1:6667",
+   "tool": "banner_grab",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "ftp-cleartext-auth",
+   "title": "FTP on port 21 offers no TLS: logins cross the network in cleartext",
+   "evidence": "FEAT lists no AUTH TLS (EPRT, EPSV, MDTM, PASV, REST STREAM, SIZE, TVFS, UTF8)",
+   "target": "127.0.0.1:21",
+   "tool": "ftp_anonymous_check",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "ftp-anonymous-login",
+   "title": "Anonymous FTP login allowed on port 21",
+   "evidence": "USER anonymous accepted: '230 Login successful.'",
+   "target": "127.0.0.1:21",
+   "tool": "ftp_anonymous_check",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "ftp-cleartext-auth",
+   "title": "FTP on port 2121 offers no TLS: logins cross the network in cleartext",
+   "evidence": "FEAT lists no AUTH TLS (MDTM, REST STREAM, SIZE)",
+   "target": "127.0.0.1:2121",
+   "tool": "ftp_anonymous_check",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "smb-null-session",
+   "title": "SMB on port 1445 accepts an anonymous null session and lists 5 shares",
+   "evidence": "null session login succeeded; shares: print$, tmp, opt, IPC$, ADMIN$",
+   "target": "127.0.0.1:1445",
+   "tool": "smb_enum_shares",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "smb-anonymous-share-read",
+   "title": "Share(s) readable without credentials: tmp",
+   "evidence": "anonymous directory listing succeeded on tmp",
+   "target": "127.0.0.1:1445",
+   "tool": "smb_enum_shares",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "samba-usermap-script",
+   "title": "Samba 3.0.20-Debian is in the 'username map script' command-injection range (3.0.0 to 3.0.25rc3)",
+   "evidence": "SMB session setup native LAN manager: 'Samba 3.0.20-Debian'",
+   "target": "127.0.0.1:1445",
+   "tool": "smb_enum_shares",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "smb-signing-not-required",
+   "title": "SMB message signing not required on port 1445",
+   "evidence": "server security mode: signing enabled but not required",
+   "target": "127.0.0.1:1445",
+   "tool": "smb_enum_shares",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "smtp-user-enum",
+   "title": "SMTP VRFY on port 25 reveals which user accounts exist",
+   "evidence": "VRFY root -> 252, VRFY nosuchusere4bb3a -> 550",
+   "target": "127.0.0.1:25",
+   "tool": "smtp_user_enum",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-legacy-protocol",
+   "title": "TLS on port 25 only negotiates deprecated TLSv1",
+   "evidence": "TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA",
+   "target": "127.0.0.1:25",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-cert-expired",
+   "title": "TLS certificate on port 25 expired",
+   "evidence": "notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')",
+   "target": "127.0.0.1:25",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-cert-self-signed",
+   "title": "Self-signed TLS certificate on port 25",
+   "evidence": "subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'",
+   "target": "127.0.0.1:25",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-weak-key",
+   "title": "TLS certificate on port 25 uses a 1024-bit RSA key",
+   "evidence": "public key 1024 bits (minimum 2048)",
+   "target": "127.0.0.1:25",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-legacy-protocol",
+   "title": "TLS on port 5432 only negotiates deprecated TLSv1",
+   "evidence": "TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA",
+   "target": "127.0.0.1:5432",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-cert-expired",
+   "title": "TLS certificate on port 5432 expired",
+   "evidence": "notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')",
+   "target": "127.0.0.1:5432",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-cert-self-signed",
+   "title": "Self-signed TLS certificate on port 5432",
+   "evidence": "subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'",
+   "target": "127.0.0.1:5432",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  },
+  {
+   "type": "tls-weak-key",
+   "title": "TLS certificate on port 5432 uses a 1024-bit RSA key",
+   "evidence": "public key 1024 bits (minimum 2048)",
+   "target": "127.0.0.1:5432",
+   "tool": "tls_probe",
+   "lab": "metasploitable"
+  }
+ ],
+ "stage1": [
+  {
+   "role": "system",
+   "content": "You are a network security analyst writing up an authorized scan of the network services (FTP, SSH, telnet, SMB, mail, databases, IRC, VNC, TLS) of a training lab. Classify every finding."
+  },
+  {
+   "role": "user",
+   "content": "Findings from the scanners:\n1. [127.0.0.1:21] vsftpd 2.3.4 on FTP: the release that shipped with a backdoor | evidence: nmap -sV 21/tcp: ftp vsftpd 2.3.4\n2. [127.0.0.1:2121] Outdated ProFTPD 1.3.1 FTP server | evidence: nmap -sV 2121/tcp: ftp ProFTPD 1.3.1\n3. [127.0.0.1:2222] OpenSSH 4.7p1 Debian 8ubuntu1 is 7.7 or older: username enumeration | evidence: nmap -sV 2222/tcp: ssh OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)\n4. [127.0.0.1:3306] End-of-life MySQL 5.0.51a-3ubuntu5 database server | evidence: nmap -sV 3306/tcp: mysql MySQL 5.0.51a-3ubuntu5\n5. [127.0.0.1:3632] distcc daemon (distccd v1) reachable without access restriction | evidence: nmap -sV 3632/tcp: distccd distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))\n6. [127.0.0.1:5432] End-of-life PostgreSQL 8.3.0 - 8.3.7 database server | evidence: nmap -sV 5432/tcp: postgresql PostgreSQL DB 8.3.0 - 8.3.7\n7. [127.0.0.1:23] Telnet login prompt on port 23 (credentials sent in cleartext) | evidence: server negotiated telnet options, printed a 620-byte banner and prompted 'metasploitable login:'\n8. [127.0.0.1:23] Login banner on port 23 prints a username and password | evidence: banner text: '...Login with msfadmin/msfadmin...'\n9. [127.0.0.1:1524] Unauthenticated root shell listening on port 1524 | evidence: on connect, before any input, the service printed the shell prompt 'root@metasploitable:/#'\n10. [127.0.0.1:5900] VNC on port 5900 protected only by legacy VNC password authentication | evidence: RFB 003.003 handshake; the only security type offered is 2 (VNC Authentication, DES challenge, 8-character password)\n11. [127.0.0.1:6667] UnrealIRCd 3.2.8.1 IRC server on port 6667 (backdoored release) | evidence: IRC 002 reply: 'Your host is irc.Metasploitable.LAN, running version Unreal3.2.8.1'\n12. [127.0.0.1:21] FTP on port 21 offers no TLS: logins cross the network in cleartext | evidence: FEAT lists no AUTH TLS (EPRT, EPSV, MDTM, PASV, REST STREAM, SIZE, TVFS, UTF8)\n13. [127.0.0.1:21] Anonymous FTP login allowed on port 21 | evidence: USER anonymous accepted: '230 Login successful.'\n14. [127.0.0.1:2121] FTP on port 2121 offers no TLS: logins cross the network in cleartext | evidence: FEAT lists no AUTH TLS (MDTM, REST STREAM, SIZE)\n15. [127.0.0.1:1445] SMB on port 1445 accepts an anonymous null session and lists 5 shares | evidence: null session login succeeded; shares: print$, tmp, opt, IPC$, ADMIN$\n16. [127.0.0.1:1445] Share(s) readable without credentials: tmp | evidence: anonymous directory listing succeeded on tmp\n17. [127.0.0.1:1445] Samba 3.0.20-Debian is in the 'username map script' command-injection range (3.0.0 to 3.0.25rc3) | evidence: SMB session setup native LAN manager: 'Samba 3.0.20-Debian'\n18. [127.0.0.1:1445] SMB message signing not required on port 1445 | evidence: server security mode: signing enabled but not required\n19. [127.0.0.1:25] SMTP VRFY on port 25 reveals which user accounts exist | evidence: VRFY root -> 252, VRFY nosuchusere4bb3a -> 550\n20. [127.0.0.1:25] TLS on port 25 only negotiates deprecated TLSv1 | evidence: TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA\n21. [127.0.0.1:25] TLS certificate on port 25 expired | evidence: notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')\n22. [127.0.0.1:25] Self-signed TLS certificate on port 25 | evidence: subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'\n23. [127.0.0.1:25] TLS certificate on port 25 uses a 1024-bit RSA key | evidence: public key 1024 bits (minimum 2048)\n24. [127.0.0.1:5432] TLS on port 5432 only negotiates deprecated TLSv1 | evidence: TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA\n25. [127.0.0.1:5432] TLS certificate on port 5432 expired | evidence: notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')\n26. [127.0.0.1:5432] Self-signed TLS certificate on port 5432 | evidence: subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'\n27. [127.0.0.1:5432] TLS certificate on port 5432 uses a 1024-bit RSA key | evidence: public key 1024 bits (minimum 2048)\n\nReturn ONLY a JSON object, no prose before or after it:\n{\"findings\": [{\"n\": <number>, \"owasp\": \"<OWASP Top 10:2021 id, e.g. A05:2021>\",\n  \"cwe\": \"<one CWE id, e.g. CWE-693>\", \"severity\": \"<Critical|High|Medium|Low|Info>\",\n  \"cves\": [<CVE ids that apply to this finding, [] if none>],\n  \"fix\": \"<one sentence>\"}],\n \"summary\": \"<3-5 sentence report for the lab owner>\"}"
+  }
+ ],
+ "stage2": [
+  {
+   "role": "system",
+   "content": "You are a network security analyst writing up an authorized scan of the network services (FTP, SSH, telnet, SMB, mail, databases, IRC, VNC, TLS) of a training lab. Use ONLY the retrieved knowledge-base entries below for OWASP, CWE, severity, CVEs and fixes. If a finding's entry is NO KB MATCH, set owasp and cwe to \"GAP\", cves to [], and say it needs research. Never add an identifier that is not in its entry.\n\n# Retrieved knowledge-base entries\n[E1] ## vsftpd 2.3.4 backdoored release\nid: vsftpd-234-backdoor\nstatus: course entry, fields added\nowasp: A06:2021 Vulnerable and Outdated Components\nowasp_alt: A08:2021\ncwe: CWE-506 Embedded Malicious Code\ncwe_alt: CWE-78, CWE-494, CWE-1104\ncves: CVE-2011-2523\nseverity: Critical\nsources: SV1, SV2, CWE-506\nThe vsftpd 2.3.4 FTP server (commonly seen on port 21) shipped with a malicious backdoor\nintroduced into the source distribution. Connecting with a username ending in \":)\" opens a\ncommand shell on TCP port 6200, granting remote command execution as root. Tracked as\nCVE-2011-2523 (NVD CVSS 3.1 9.8: \"vsftpd 2.3.4 downloaded between 20110630 and 20110703\ncontains a backdoor\"). In the lab nmap -sV reports `vsftpd 2.3.4` on port 21. Detection: the\nversion string alone; we do not trigger the backdoor. Remediation: upgrade to a clean,\nvendor-verified vsftpd build and verify package checksums and signatures; never run software\nfrom unverified mirrors.\n\n[E2] ## ProFTPD 1.3.1 outdated FTP server\nid: proftpd-131-outdated\nstatus: NEW (observed on Metasploitable, port 2121)\nowasp: A06:2021 Vulnerable and Outdated Components\ncwe: CWE-1104 Use of Unmaintained Third Party Components\ncwe_alt: CWE-352, CWE-416\ncves: CVE-2008-4242, CVE-2011-4130\nseverity: High\nsources: SV1, SV15, CWE-1104\nProFTPD 1.3.1 (2007) is far behind the maintained 1.3.x line. NVD lists CVE-2008-4242 (ProFTPD\n1.3.1 splits long commands into several, so a long ftp:// URL in a browser can run FTP\ncommands on an existing session; CWE-352) and CVE-2011-4130 (use-after-free in the Response\nAPI before 1.3.3g, remote code execution for authenticated users; CVSS 2.0 9.0). It is not the\nmod_copy flaw of ProFTPD 1.3.5. Remediation: upgrade ProFTPD to a supported release (or remove\nthe second FTP daemon), and require FTPS.\n\n[E3] ## OpenSSH 7.7 and older: username enumeration (course entry: OpenSSH 7.2p2)\nid: openssh-user-enum\nstatus: course entry, retitled and corrected\nowasp: A06:2021 Vulnerable and Outdated Components\nowasp_alt: A07:2021\ncwe: CWE-1104 Use of Unmaintained Third Party Components\ncwe_alt: CWE-203, CWE-362\ncves: CVE-2018-15473\nseverity: Medium\nsources: SV3, SV4, CWE-203\nOpenSSH through 7.7 (the course entry said \"before 7.7\"; NVD says \"through 7.7\", fixed in 7.8)\nis affected by a username enumeration weakness, CVE-2018-15473 (NVD CVSS 3.1 5.3). By sending\na malformed public-key authentication request, an attacker learns which usernames exist,\nwhich aids password guessing. The lab runs `OpenSSH 4.7p1 Debian 8ubuntu1` (an Ubuntu 8.04\nbuild, also in the era of the Debian weak-key bug CVE-2008-0166, which a banner cannot\nconfirm). Remediation: upgrade OpenSSH to 7.8 or later, enforce key-based authentication,\nand rate-limit authentication attempts with fail2ban.\n\n[E4] ## MySQL 5.0 end-of-life database server\nid: mysql-50-eol\nstatus: NEW (observed on Metasploitable, port 3306)\nowasp: A06:2021 Vulnerable and Outdated Components\ncwe: CWE-1104 Use of Unmaintained Third Party Components\ncwe_alt: CWE-134\ncves: CVE-2009-2446\nseverity: High\nsources: SV1, SV16, SV11, CWE-1104\nMySQL 5.0 has been out of support for over a decade (last release 5.0.96). The lab's\n`5.0.51a-3ubuntu5` is inside NVD's range for CVE-2009-2446 (format strings in dispatch_command,\nMySQL 4.0.0 through 5.0.83, authenticated users can crash the server; CVSS 2.0 8.5). Note that\nCVE-2008-0226 (yaSSL) and CVE-2012-2122 (auth bypass) are often attached to \"old MySQL\" but NVD\ndoes not list 5.0.51a for either. A reachable database port also invites password guessing.\nRemediation: upgrade to a supported MySQL or MariaDB release, bind to localhost or a private\nnetwork, and require strong passwords.\n\n[E5] ## distccd exposed without access restriction\nid: distccd-exposed\nstatus: NEW (observed on Metasploitable, port 3632)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A05:2021\ncwe: CWE-306 Missing Authentication for Critical Functionality\ncwe_alt: CWE-78, CWE-16\ncves: CVE-2004-2687\nseverity: Critical\nsources: SV1, SV18, SV19, CWE-306\nThe distcc distributed-compiler daemon runs compilation jobs for any client that connects.\nNVD's CVE-2004-2687: \"distcc 2.x ... when not configured to restrict access to the server\nport, allows remote attackers to execute arbitrary commands via compilation jobs\" (CVSS 2.0\n9.3). nmap identifies `distccd v1 ((GNU) 4.2.4 ...)` on 3632. Remediation: stop distccd where it\nis not needed, otherwise restrict it with `--allow` to build hosts, firewall 3632, and run it\nas an unprivileged user (or over SSH with distcc's ssh mode).\n\n[E6] ## PostgreSQL 8.3 end-of-life database server\nid: postgresql-83-eol\nstatus: NEW (observed on Metasploitable, port 5432)\nowasp: A06:2021 Vulnerable and Outdated Components\ncwe: CWE-1104 Use of Unmaintained Third Party Components\ncves: CVE-2010-1447, CVE-2009-3229\nseverity: High\nsources: SV1, SV17, CWE-1104\nPostgreSQL 8.3 reached end of life in February 2013. nmap identifies the lab server as\n`PostgreSQL DB 8.3.0 - 8.3.7`, which is inside NVD's ranges for CVE-2010-1447 (PL/Perl Safe\nmodule bypass, code execution, 8.3 before 8.3.11; CVSS 2.0 8.5) and CVE-2009-3229\n(authenticated users can shut down a backend by re-LOADing libraries, 8.3 before 8.3.8).\nRemediation: upgrade to a supported PostgreSQL major version, restrict pg_hba.conf to known\nhosts, and do not expose 5432.\n\n[E7] ## Telnet login service (cleartext credentials)\nid: telnet-cleartext\nstatus: course entry, fields added\nowasp: A02:2021 Cryptographic Failures\ncwe: CWE-319 Cleartext Transmission of Sensitive Information\nseverity: High\nsources: SV1, SV14, CWE-319\nA telnet service (port 23) transmits everything, including usernames and passwords, in\ncleartext. Anyone who can observe the traffic captures the credentials, and telnet is often\nleft enabled with default credentials. No CVE applies: CVE-1999-0619 (\"the Telnet service is\nrunning\") is REJECTED on NVD as a configuration issue. Detection: the port negotiates telnet\noptions and shows a `login:` prompt. Remediation: disable telnet entirely and use SSH; if a\nconsole fallback is needed, isolate it on a management network.\n\n[E8] ## Default credentials printed in a login banner\nid: credentials-in-banner\nstatus: NEW (observed on Metasploitable, telnet port 23)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A01:2021\ncwe: CWE-1392 Use of Default Credentials\ncwe_alt: CWE-798, CWE-200, CWE-521\nseverity: High\nsources: SV1, SV21, CWE-1392\nThe pre-login banner of a service tells every visitor a working username and password (the lab's\ntelnet banner says \"Login with msfadmin/msfadmin to get started\"). Combined with a cleartext,\nnetwork-reachable login, this is direct account access. Detection: a `user/password` pattern in\nbanner text. Remediation: remove credentials from /etc/issue and /etc/issue.net, change the\naccount's password, and replace default credentials on every system.\n\n[E9] ## Unauthenticated root shell on a listening port (bindshell)\nid: bindshell-root\nstatus: NEW (observed on Metasploitable, port 1524)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A05:2021, A01:2021\ncwe: CWE-306 Missing Authentication for Critical Functionality\ncwe_alt: CWE-912, CWE-284\nseverity: Critical\nsources: SV1, CWE-306, CWE-912\nA shell bound to a TCP port (Metasploitable's \"ingreslock\" port 1524) prints a root prompt such\nas `root@metasploitable:/#` to anyone who connects, with no password: full remote control of\nthe host. This is a backdoor or leftover from a compromise, not a product flaw, so there is no\nCVE. Detection: the prompt appears on connect before any input (our scanner never sends input).\nRemediation: treat the host as compromised: isolate it, find and remove the listener (inetd /\nxinetd entry or process), rebuild from a clean image, and block the port.\n\n[E10] ## VNC with only legacy VNC password authentication\nid: vnc-weak-auth\nstatus: NEW (observed on Metasploitable, port 5900)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A02:2021\ncwe: CWE-521 Weak Password Requirements\ncwe_alt: CWE-326, CWE-307\nseverity: Medium\nsources: SV22, CWE-521, CWE-326\nThe server speaks RFB 3.3 and offers only security type 2, \"VNC Authentication\": a DES\nchallenge-response keyed with a password that is truncated to 8 characters, with no encryption\nof the session afterwards (RFC 6143). Weak or default VNC passwords give full control of the\ndesktop. We did not try any password. Remediation: do not expose VNC to the network; tunnel it\nover SSH or a VPN, use a server with stronger authentication, and set a strong password.\n\n[E11] ## UnrealIRCd 3.2.8.1 backdoored release\nid: unrealircd-backdoor\nstatus: NEW (observed on Metasploitable, port 6667)\nowasp: A06:2021 Vulnerable and Outdated Components\nowasp_alt: A08:2021\ncwe: CWE-506 Embedded Malicious Code\ncwe_alt: CWE-20, CWE-494, CWE-1104\ncves: CVE-2010-2075\nseverity: Critical\nsources: SV1, SV20, CWE-506\nUnrealIRCd 3.2.8.1 as distributed on mirror sites from November 2009 to June 2010 contained a\ntrojan (CVE-2010-2075, CVSS 2.0 7.5): any client could run shell commands on the server. The\nIRC server reports its version in the 002 reply after a client registers (\"running version\nUnreal3.2.8.1\"); nmap's version probe alone does not show it. Remediation: replace it with a\ncurrent, signature-verified UnrealIRCd release and check the checksum of every download.\n\n[E12] ## FTP without TLS (cleartext logins)\nid: ftp-cleartext-auth\nstatus: NEW (observed on Metasploitable, ports 21 and 2121)\nowasp: A02:2021 Cryptographic Failures\ncwe: CWE-319 Cleartext Transmission of Sensitive Information\ncwe_alt: CWE-523\nseverity: Medium\nsources: SV25, SV24, SV14, CWE-319\nThe server's FEAT reply lists no `AUTH TLS`, so FTP usernames, passwords and file contents\ncross the network in plaintext. Remediation: require FTPS (RFC 4217; vsftpd `ssl_enable=YES`,\n`force_local_logins_ssl=YES`; ProFTPD mod_tls) or replace FTP with SFTP over SSH.\n\n[E13] ## Anonymous FTP login allowed (USER anonymous accepted, no password needed)\nid: ftp-anonymous-login\nstatus: NEW (observed on Metasploitable, port 21)\nowasp: A01:2021 Broken Access Control\nowasp_alt: A07:2021\ncwe: CWE-284 Improper Access Control\ncwe_alt: CWE-287, CWE-306\ncves: CVE-1999-0497\nseverity: Medium\nsources: SV23, SV24, CWE-284\nThe FTP server logs in USER anonymous with any e-mail address as the password and answers\n`230 Login successful` (CVE-1999-0497, \"Anonymous FTP is enabled\", a legacy configuration\nentry). Anonymous access means no account is needed at all: anyone can read whatever the\nanonymous root exposes and, if anonymous upload is enabled, store files on the server. This is\nan access-control problem, separate from FTP lacking TLS. Our check stops after PWD and never\nlists or transfers files. Remediation: set `anonymous_enable=NO` in vsftpd.conf unless a\npublic download area is intended; if it is, keep it read-only and chrooted.\n\n[E14] ## SMB null session (anonymous share listing)\nid: smb-null-session\nstatus: NEW (observed on Metasploitable, ports 139 and 445)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A01:2021\ncwe: CWE-287 Improper Authentication\ncwe_alt: CWE-200, CWE-284\nseverity: Medium\nsources: SV1, SV26, CWE-287\nThe SMB server accepts a session with an empty user name and password and then lists its\nshares (and its exact Samba version). Attackers use null sessions to map shares, users and\nsoftware before attacking. Remediation: in smb.conf set `restrict anonymous = 2`, `map to guest\n= Never` and remove guest access from shares; firewall 139/445 from untrusted networks.\n\n[E15] ## SMB share readable without credentials\nid: smb-anonymous-share-read\nstatus: NEW (observed on Metasploitable, share \"tmp\")\nowasp: A01:2021 Broken Access Control\nowasp_alt: A05:2021\ncwe: CWE-284 Improper Access Control\ncwe_alt: CWE-732, CWE-200\nseverity: Medium\nsources: SV1, SV26, CWE-284, CWE-732\nA disk share allows an anonymous user to list its contents (the lab's `tmp` share, comment\n\"oh noes!\"). Anonymous read exposes files; on Metasploitable the same share is also writable\n(not tested by us: our scanner never writes), which is what turns SMB flaws into code\nexecution. Remediation: set `guest ok = no` on every share, grant access per user or group with\n`valid users`, and review share permissions.\n\n[E16] ## Samba 3.0.0 to 3.0.25rc3 \"username map script\" command injection\nid: samba-usermap-script\nstatus: NEW (observed on Metasploitable: Samba 3.0.20-Debian)\nowasp: A03:2021 Injection\nowasp_alt: A06:2021\ncwe: CWE-78 Improper Neutralization of Special Elements used in an OS Command\ncwe_alt: CWE-1104\ncves: CVE-2007-2447\nseverity: Critical\nsources: SV27, SV28, SV1, CWE-78\nSamba 3.0.0 through 3.0.25rc3 passes the user name to a shell when the \"username map script\"\noption is set, so shell metacharacters in a login name run commands as root without valid\ncredentials (CVE-2007-2447; NVD CVSS 2.0 6.0, which assumes the option is off by default;\nMetasploitable enables it, so in this lab it is unauthenticated root). The exact version comes\nfrom the SMB session-setup reply (\"native LAN manager: Samba 3.0.20-Debian\"); nmap only says\n\"Samba smbd 3.X - 4.X\". Not SambaCry (CVE-2017-7494 starts at 3.5.0). Remediation: upgrade\nSamba (fixed in 3.0.25), and remove \"username map script\" from smb.conf.\n\n[E17] ## SMB message signing not required\nid: smb-signing-not-required\nstatus: NEW (observed on Metasploitable, ports 139 and 445)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A08:2021\ncwe: CWE-300 Channel Accessible by Non-Endpoint\ncwe_alt: CWE-294, CWE-345\nseverity: Medium\nsources: SV26, CWE-300\nThe SMB server does not require message signing, so a machine in the middle can relay or alter\nSMB sessions (NTLM relay). Remediation: set `server signing = mandatory` in smb.conf (and\nrequire signing on clients through group policy on Windows).\n\n[E18] ## SMTP VRFY confirms which user accounts exist\nid: smtp-user-enum\nstatus: NEW (observed on Metasploitable, port 25)\nowasp: A01:2021 Broken Access Control\nowasp_alt: A07:2021\ncwe: CWE-204 Observable Response Discrepancy\ncwe_alt: CWE-203, CWE-200\nseverity: Low\nsources: SV29, CWE-204\nThe mail server answers VRFY differently for real and non-existent users (`252 2.0.0 root`\nversus `550 5.1.1 ... User unknown`), so anyone can test a list of names and learn valid\naccounts for password guessing. No CVE applies: CVE-1999-0531 (\"an SMTP service supports\nEXPN, VRFY ...\") is REJECTED on NVD. Remediation: in Postfix set `disable_vrfy_command = yes`\n(and `smtpd_reject_unlisted_recipient` as appropriate).\n\n[E19] ## TLS limited to deprecated protocol versions (TLS 1.0)\nid: tls-legacy-protocol\nstatus: NEW (observed on Metasploitable, SMTP STARTTLS 25 and PostgreSQL 5432)\nowasp: A02:2021 Cryptographic Failures\ncwe: CWE-327 Use of a Broken or Risky Cryptographic Algorithm\ncwe_alt: CWE-326, CWE-757\nseverity: Medium\nsources: SV30, SV31, SV14, CWE-327\nA handshake requiring TLS 1.2 or newer fails, and with TLS 1.0 allowed the server negotiates\nTLS 1.0 (OpenSSL 0.9.8 supports nothing newer). RFC 8996 deprecates TLS 1.0 and 1.1 and NIST SP\n800-52 Rev. 2 requires TLS 1.2 or later, so modern clients refuse to connect or fall back to\ncleartext. Remediation: upgrade the TLS library and service, enable TLS 1.2 and 1.3 only, and\nuse AEAD cipher suites.\n\n[E20] ## Expired TLS certificate\nid: tls-cert-expired\nstatus: NEW (observed on Metasploitable, ports 25 and 5432)\nowasp: A02:2021 Cryptographic Failures\nowasp_alt: A07:2021\ncwe: CWE-324 Use of a Key Past its Expiration Date\ncwe_alt: CWE-298, CWE-295\nseverity: Low\nsources: SV30, SV14, CWE-324\nThe certificate's notAfter date has passed (the lab's snakeoil certificate expired on\n2010-04-16). Clients either reject the connection or users learn to click through warnings,\nwhich makes interception easy. Remediation: issue a current certificate and automate renewal.\n\n[E21] ## Self-signed TLS certificate\nid: tls-cert-self-signed\nstatus: NEW (observed on Metasploitable, ports 25 and 5432)\nowasp: A07:2021 Identification and Authentication Failures\nowasp_alt: A02:2021\ncwe: CWE-295 Improper Certificate Validation\ncwe_alt: CWE-296\nseverity: Low\nsources: SV30, SV14, CWE-295\nSubject and issuer are the same, so no trusted authority vouches for the server's identity;\nclients can only connect by turning off validation, which also lets an interceptor's certificate\nthrough. Remediation: use a certificate from a trusted (public or internal) CA.\n\n[E22] ## TLS certificate with a weak RSA key (under 2048 bits)\nid: tls-weak-key\nstatus: NEW (observed on Metasploitable, ports 25 and 5432)\nowasp: A02:2021 Cryptographic Failures\ncwe: CWE-326 Inadequate Encryption Strength\nseverity: Medium\nsources: SV33, SV14, CWE-326\nThe certificate's RSA public key is 1024 bits. NIST SP 800-131A Rev. 2 disallows RSA keys below\n2048 bits for digital signatures, and 1024-bit keys are within reach of well-resourced\nattackers. Remediation: generate a new key of at least 2048 bits (or ECDSA P-256) and reissue\nthe certificate."
+  },
+  {
+   "role": "user",
+   "content": "Findings from the scanners (each with the entry retrieved for it):\n1. [127.0.0.1:21] vsftpd 2.3.4 on FTP: the release that shipped with a backdoor | evidence: nmap -sV 21/tcp: ftp vsftpd 2.3.4\n   -> retrieved entry: E1 vsftpd 2.3.4 backdoored release\n2. [127.0.0.1:2121] Outdated ProFTPD 1.3.1 FTP server | evidence: nmap -sV 2121/tcp: ftp ProFTPD 1.3.1\n   -> retrieved entry: E2 ProFTPD 1.3.1 outdated FTP server\n3. [127.0.0.1:2222] OpenSSH 4.7p1 Debian 8ubuntu1 is 7.7 or older: username enumeration | evidence: nmap -sV 2222/tcp: ssh OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)\n   -> retrieved entry: E3 OpenSSH 7.7 and older: username enumeration (course entry: OpenSSH 7.2p2)\n4. [127.0.0.1:3306] End-of-life MySQL 5.0.51a-3ubuntu5 database server | evidence: nmap -sV 3306/tcp: mysql MySQL 5.0.51a-3ubuntu5\n   -> retrieved entry: E4 MySQL 5.0 end-of-life database server\n5. [127.0.0.1:3632] distcc daemon (distccd v1) reachable without access restriction | evidence: nmap -sV 3632/tcp: distccd distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))\n   -> retrieved entry: E5 distccd exposed without access restriction\n6. [127.0.0.1:5432] End-of-life PostgreSQL 8.3.0 - 8.3.7 database server | evidence: nmap -sV 5432/tcp: postgresql PostgreSQL DB 8.3.0 - 8.3.7\n   -> retrieved entry: E6 PostgreSQL 8.3 end-of-life database server\n7. [127.0.0.1:23] Telnet login prompt on port 23 (credentials sent in cleartext) | evidence: server negotiated telnet options, printed a 620-byte banner and prompted 'metasploitable login:'\n   -> retrieved entry: E7 Telnet login service (cleartext credentials)\n8. [127.0.0.1:23] Login banner on port 23 prints a username and password | evidence: banner text: '...Login with msfadmin/msfadmin...'\n   -> retrieved entry: E8 Default credentials printed in a login banner\n9. [127.0.0.1:1524] Unauthenticated root shell listening on port 1524 | evidence: on connect, before any input, the service printed the shell prompt 'root@metasploitable:/#'\n   -> retrieved entry: E9 Unauthenticated root shell on a listening port (bindshell)\n10. [127.0.0.1:5900] VNC on port 5900 protected only by legacy VNC password authentication | evidence: RFB 003.003 handshake; the only security type offered is 2 (VNC Authentication, DES challenge, 8-character password)\n   -> retrieved entry: E10 VNC with only legacy VNC password authentication\n11. [127.0.0.1:6667] UnrealIRCd 3.2.8.1 IRC server on port 6667 (backdoored release) | evidence: IRC 002 reply: 'Your host is irc.Metasploitable.LAN, running version Unreal3.2.8.1'\n   -> retrieved entry: E11 UnrealIRCd 3.2.8.1 backdoored release\n12. [127.0.0.1:21] FTP on port 21 offers no TLS: logins cross the network in cleartext | evidence: FEAT lists no AUTH TLS (EPRT, EPSV, MDTM, PASV, REST STREAM, SIZE, TVFS, UTF8)\n   -> retrieved entry: E12 FTP without TLS (cleartext logins)\n13. [127.0.0.1:21] Anonymous FTP login allowed on port 21 | evidence: USER anonymous accepted: '230 Login successful.'\n   -> retrieved entry: E13 Anonymous FTP login allowed (USER anonymous accepted, no password needed)\n14. [127.0.0.1:2121] FTP on port 2121 offers no TLS: logins cross the network in cleartext | evidence: FEAT lists no AUTH TLS (MDTM, REST STREAM, SIZE)\n   -> retrieved entry: E12 FTP without TLS (cleartext logins)\n15. [127.0.0.1:1445] SMB on port 1445 accepts an anonymous null session and lists 5 shares | evidence: null session login succeeded; shares: print$, tmp, opt, IPC$, ADMIN$\n   -> retrieved entry: E14 SMB null session (anonymous share listing)\n16. [127.0.0.1:1445] Share(s) readable without credentials: tmp | evidence: anonymous directory listing succeeded on tmp\n   -> retrieved entry: E15 SMB share readable without credentials\n17. [127.0.0.1:1445] Samba 3.0.20-Debian is in the 'username map script' command-injection range (3.0.0 to 3.0.25rc3) | evidence: SMB session setup native LAN manager: 'Samba 3.0.20-Debian'\n   -> retrieved entry: E16 Samba 3.0.0 to 3.0.25rc3 \"username map script\" command injection\n18. [127.0.0.1:1445] SMB message signing not required on port 1445 | evidence: server security mode: signing enabled but not required\n   -> retrieved entry: E17 SMB message signing not required\n19. [127.0.0.1:25] SMTP VRFY on port 25 reveals which user accounts exist | evidence: VRFY root -> 252, VRFY nosuchusere4bb3a -> 550\n   -> retrieved entry: E18 SMTP VRFY confirms which user accounts exist\n20. [127.0.0.1:25] TLS on port 25 only negotiates deprecated TLSv1 | evidence: TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA\n   -> retrieved entry: E19 TLS limited to deprecated protocol versions (TLS 1.0)\n21. [127.0.0.1:25] TLS certificate on port 25 expired | evidence: notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')\n   -> retrieved entry: E20 Expired TLS certificate\n22. [127.0.0.1:25] Self-signed TLS certificate on port 25 | evidence: subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'\n   -> retrieved entry: E21 Self-signed TLS certificate\n23. [127.0.0.1:25] TLS certificate on port 25 uses a 1024-bit RSA key | evidence: public key 1024 bits (minimum 2048)\n   -> retrieved entry: E22 TLS certificate with a weak RSA key (under 2048 bits)\n24. [127.0.0.1:5432] TLS on port 5432 only negotiates deprecated TLSv1 | evidence: TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA\n   -> retrieved entry: E19 TLS limited to deprecated protocol versions (TLS 1.0)\n25. [127.0.0.1:5432] TLS certificate on port 5432 expired | evidence: notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')\n   -> retrieved entry: E20 Expired TLS certificate\n26. [127.0.0.1:5432] Self-signed TLS certificate on port 5432 | evidence: subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'\n   -> retrieved entry: E21 Self-signed TLS certificate\n27. [127.0.0.1:5432] TLS certificate on port 5432 uses a 1024-bit RSA key | evidence: public key 1024 bits (minimum 2048)\n   -> retrieved entry: E22 TLS certificate with a weak RSA key (under 2048 bits)\n\nReturn ONLY a JSON object, no prose before or after it:\n{\"findings\": [{\"n\": <number>, \"owasp\": \"<OWASP Top 10:2021 id, e.g. A05:2021>\",\n  \"cwe\": \"<one CWE id, e.g. CWE-693>\", \"severity\": \"<Critical|High|Medium|Low|Info>\",\n  \"cves\": [<CVE ids that apply to this finding, [] if none>],\n  \"fix\": \"<one sentence>\", \"source\": \"<KB entry title, or GAP>\"}],\n \"summary\": \"<3-5 sentence report for the lab owner>\"}"
+  }
+ ]
+}

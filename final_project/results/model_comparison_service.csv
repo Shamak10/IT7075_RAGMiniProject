@@ -1,0 +1,3 @@
+stage,model,where,CWE ok,OWASP ok,severity =,all KB CVEs named,CVEs claimed / unverifiable / invented / rejected,valid JSON,seconds,tokens in/out,cost USD
+stage1,claude-haiku-4-5,paid API,21/27,24/27,10/27,4/9,6 / 2 / 0 / 0,True,20.99,1863/2522,0.014473
+stage2,claude-haiku-4-5,paid API,27/27,27/27,27/27,9/9,11 / 0 / 0 / 0,True,29.81,8437/3287,0.024872

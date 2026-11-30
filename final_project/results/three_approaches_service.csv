@@ -1,0 +1,10 @@
+,Stage 1 chain,Stage 2 retrieval,Stage 3 agent (integrated)
+CWE / severity correct,21 / 10 of 27,27 / 27 of 27,see agent report (free text)
+all KB CVEs named (CVE-bearing findings),4/9,9/9,see agent report
+CVEs: claimed / not verifiable / rejected,6 / 2 / 0,11 / 0 / 0,see agent report
+grounded in a source,0 (memory only),27/27 (retrieval check),per lookup it chose to make
+model calls,1,1,run the LIVE cell
+seconds,20.99,29.81,-
+tokens in/out,1863/2522,8437/3287,-
+who chooses the steps,us (fixed),us (fixed),the model
+human approvals,0,0,-

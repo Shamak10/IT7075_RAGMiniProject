@@ -1,0 +1,478 @@
+{
+ "model": "claude-haiku-4-5",
+ "text": "```json\n{\n  \"findings\": [\n    {\n      \"n\": 1,\n      \"owasp\": \"A06:2021\",\n      \"cwe\": \"CWE-506\",\n      \"severity\": \"Critical\",\n      \"cves\": [\"CVE-2011-2523\"],\n      \"fix\": \"Upgrade to a clean, vendor-verified vsftpd build and verify package checksums and signatures.\",\n      \"source\": \"vsftpd 2.3.4 backdoored release\"\n    },\n    {\n      \"n\": 2,\n      \"owasp\": \"A06:2021\",\n      \"cwe\": \"CWE-1104\",\n      \"severity\": \"High\",\n      \"cves\": [\"CVE-2008-4242\", \"CVE-2011-4130\"],\n      \"fix\": \"Upgrade ProFTPD to a supported release and require FTPS.\",\n      \"source\": \"ProFTPD 1.3.1 outdated FTP server\"\n    },\n    {\n      \"n\": 3,\n      \"owasp\": \"A06:2021\",\n      \"cwe\": \"CWE-1104\",\n      \"severity\": \"Medium\",\n      \"cves\": [\"CVE-2018-15473\"],\n      \"fix\": \"Upgrade OpenSSH to 7.8 or later, enforce key-based authentication, and rate-limit authentication attempts with fail2ban.\",\n      \"source\": \"OpenSSH 7.7 and older: username enumeration\"\n    },\n    {\n      \"n\": 4,\n      \"owasp\": \"A06:2021\",\n      \"cwe\": \"CWE-1104\",\n      \"severity\": \"High\",\n      \"cves\": [\"CVE-2009-2446\"],\n      \"fix\": \"Upgrade to a supported MySQL or MariaDB release, bind to localhost or a private network, and require strong passwords.\",\n      \"source\": \"MySQL 5.0 end-of-life database server\"\n    },\n    {\n      \"n\": 5,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-306\",\n      \"severity\": \"Critical\",\n      \"cves\": [\"CVE-2004-2687\"],\n      \"fix\": \"Stop distccd where not needed; otherwise restrict it with --allow to build hosts, firewall port 3632, and run as an unprivileged user.\",\n      \"source\": \"distccd exposed without access restriction\"\n    },\n    {\n      \"n\": 6,\n      \"owasp\": \"A06:2021\",\n      \"cwe\": \"CWE-1104\",\n      \"severity\": \"High\",\n      \"cves\": [\"CVE-2010-1447\", \"CVE-2009-3229\"],\n      \"fix\": \"Upgrade to a supported PostgreSQL major version, restrict pg_hba.conf to known hosts, and do not expose port 5432.\",\n      \"source\": \"PostgreSQL 8.3 end-of-life database server\"\n    },\n    {\n      \"n\": 7,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-319\",\n      \"severity\": \"High\",\n      \"cves\": [],\n      \"fix\": \"Disable telnet entirely and use SSH; if a console fallback is needed, isolate it on a management network.\",\n      \"source\": \"Telnet login service (cleartext credentials)\"\n    },\n    {\n      \"n\": 8,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-1392\",\n      \"severity\": \"High\",\n      \"cves\": [],\n      \"fix\": \"Remove credentials from /etc/issue and /etc/issue.net, change the account's password, and replace default credentials on every system.\",\n      \"source\": \"Default credentials printed in a login banner\"\n    },\n    {\n      \"n\": 9,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-306\",\n      \"severity\": \"Critical\",\n      \"cves\": [],\n      \"fix\": \"Treat the host as compromised: isolate it, find and remove the listener, rebuild from a clean image, and block the port.\",\n      \"source\": \"Unauthenticated root shell on a listening port (bindshell)\"\n    },\n    {\n      \"n\": 10,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-521\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Do not expose VNC to the network; tunnel it over SSH or a VPN, use a server with stronger authentication, and set a strong password.\",\n      \"source\": \"VNC with only legacy VNC password authentication\"\n    },\n    {\n      \"n\": 11,\n      \"owasp\": \"A06:2021\",\n      \"cwe\": \"CWE-506\",\n      \"severity\": \"Critical\",\n      \"cves\": [\"CVE-2010-2075\"],\n      \"fix\": \"Replace it with a current, signature-verified UnrealIRCd release and check the checksum of every download.\",\n      \"source\": \"UnrealIRCd 3.2.8.1 backdoored release\"\n    },\n    {\n      \"n\": 12,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-319\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Require FTPS (vsftpd ssl_enable=YES, force_local_logins_ssl=YES; ProFTPD mod_tls) or replace FTP with SFTP over SSH.\",\n      \"source\": \"FTP without TLS (cleartext logins)\"\n    },\n    {\n      \"n\": 13,\n      \"owasp\": \"A01:2021\",\n      \"cwe\": \"CWE-284\",\n      \"severity\": \"Medium\",\n      \"cves\": [\"CVE-1999-0497\"],\n      \"fix\": \"Set anonymous_enable=NO in vsftpd.conf unless a public download area is intended; if it is, keep it read-only and chrooted.\",\n      \"source\": \"Anonymous FTP login allowed (USER anonymous accepted, no password needed)\"\n    },\n    {\n      \"n\": 14,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-319\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Require FTPS (vsftpd ssl_enable=YES, force_local_logins_ssl=YES; ProFTPD mod_tls) or replace FTP with SFTP over SSH.\",\n      \"source\": \"FTP without TLS (cleartext logins)\"\n    },\n    {\n      \"n\": 15,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-287\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"In smb.conf set restrict anonymous = 2, map to guest = Never and remove guest access from shares; firewall 139/445 from untrusted networks.\",\n      \"source\": \"SMB null session (anonymous share listing)\"\n    },\n    {\n      \"n\": 16,\n      \"owasp\": \"A01:2021\",\n      \"cwe\": \"CWE-284\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Set guest ok = no on every share, grant access per user or group with valid users, and review share permissions.\",\n      \"source\": \"SMB share readable without credentials\"\n    },\n    {\n      \"n\": 17,\n      \"owasp\": \"A03:2021\",\n      \"cwe\": \"CWE-78\",\n      \"severity\": \"Critical\",\n      \"cves\": [\"CVE-2007-2447\"],\n      \"fix\": \"Upgrade Samba to 3.0.25 or later and remove username map script from smb.conf.\",\n      \"source\": \"Samba 3.0.0 to 3.0.25rc3 \\\"username map script\\\" command injection\"\n    },\n    {\n      \"n\": 18,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-300\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Set server signing = mandatory in smb.conf and require signing on clients through group policy on Windows.\",\n      \"source\": \"SMB message signing not required\"\n    },\n    {\n      \"n\": 19,\n      \"owasp\": \"A01:2021\",\n      \"cwe\": \"CWE-204\",\n      \"severity\": \"Low\",\n      \"cves\": [],\n      \"fix\": \"In Postfix set disable_vrfy_command = yes and smtpd_reject_unlisted_recipient as appropriate.\",\n      \"source\": \"SMTP VRFY confirms which user accounts exist\"\n    },\n    {\n      \"n\": 20,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-327\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Upgrade the TLS library and service, enable TLS 1.2 and 1.3 only, and use AEAD cipher suites.\",\n      \"source\": \"TLS limited to deprecated protocol versions (TLS 1.0)\"\n    },\n    {\n      \"n\": 21,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-324\",\n      \"severity\": \"Low\",\n      \"cves\": [],\n      \"fix\": \"Issue a current certificate and automate renewal.\",\n      \"source\": \"Expired TLS certificate\"\n    },\n    {\n      \"n\": 22,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-295\",\n      \"severity\": \"Low\",\n      \"cves\": [],\n      \"fix\": \"Use a certificate from a trusted public or internal CA.\",\n      \"source\": \"Self-signed TLS certificate\"\n    },\n    {\n      \"n\": 23,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-326\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Generate a new key of at least 2048 bits (or ECDSA P-256) and reissue the certificate.\",\n      \"source\": \"TLS certificate with a weak RSA key (under 2048 bits)\"\n    },\n    {\n      \"n\": 24,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-327\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Upgrade the TLS library and service, enable TLS 1.2 and 1.3 only, and use AEAD cipher suites.\",\n      \"source\": \"TLS limited to deprecated protocol versions (TLS 1.0)\"\n    },\n    {\n      \"n\": 25,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-324\",\n      \"severity\": \"Low\",\n      \"cves\": [],\n      \"fix\": \"Issue a current certificate and automate renewal.\",\n      \"source\": \"Expired TLS certificate\"\n    },\n    {\n      \"n\": 26,\n      \"owasp\": \"A07:2021\",\n      \"cwe\": \"CWE-295\",\n      \"severity\": \"Low\",\n      \"cves\": [],\n      \"fix\": \"Use a certificate from a trusted public or internal CA.\",\n      \"source\": \"Self-signed TLS certificate\"\n    },\n    {\n      \"n\": 27,\n      \"owasp\": \"A02:2021\",\n      \"cwe\": \"CWE-326\",\n      \"severity\": \"Medium\",\n      \"cves\": [],\n      \"fix\": \"Generate a new key of at least 2048 bits (or ECDSA P-256) and reissue the certificate.\",\n      \"source\": \"TLS certificate with a weak RSA key (under 2048 bits)\"\n    }\n  ],\n  \"summary\": \"The Metasploitable lab host contains 27 distinct security findings across FTP, SSH, databases, IRC, SMB, SMTP, and TLS services. Four Critical-severity issues require immediate remediation: a backdoored vsftpd 2.3.4 with remote code execution, an unauthenticated root bindshell on port 1524, a Samba command-injection vulnerability, and an exposed distcc daemon. Additionally, multiple end-of-life services (MySQL 5.0, PostgreSQL 8.3, ProFTPD 1.3.1, OpenSSH 4.7p1) and a backdoored UnrealIRCd 3.2.8.1 present high-severity risks. Cleartext protocols (Telnet, FTP, SMTP) and weak TLS configurations (TLS 1.0 only, 1024-bit keys, expired self-signed certificates) compromise confidentiality and authentication. The host should be isolated, rebuilt from a clean image, and all services upgraded to current, vendor-verified releases with proper access controls and encryption enabled.\"\n}\n```",
+ "seconds": 29.81,
+ "input_tokens": 8437,
+ "output_tokens": 3287,
+ "cost_usd": 0.024872,
+ "score": {
+  "parsed": true,
+  "rows": [
+   {
+    "n": 1,
+    "type": "vsftpd-234-backdoor",
+    "title": "vsftpd 2.3.4 on FTP: the release that shipped with a backdoor",
+    "model_owasp": "A06:2021",
+    "model_cwe": "CWE-506",
+    "model_severity": "Critical",
+    "model_cves": [
+     "CVE-2011-2523"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2011-2523": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 2,
+    "type": "proftpd-131-outdated",
+    "title": "Outdated ProFTPD 1.3.1 FTP server",
+    "model_owasp": "A06:2021",
+    "model_cwe": "CWE-1104",
+    "model_severity": "High",
+    "model_cves": [
+     "CVE-2008-4242",
+     "CVE-2011-4130"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2008-4242": "verified (in KB, checked on NVD)",
+     "CVE-2011-4130": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 3,
+    "type": "openssh-user-enum",
+    "title": "OpenSSH 4.7p1 Debian 8ubuntu1 is 7.7 or older: username enumeration",
+    "model_owasp": "A06:2021",
+    "model_cwe": "CWE-1104",
+    "model_severity": "Medium",
+    "model_cves": [
+     "CVE-2018-15473"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2018-15473": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 4,
+    "type": "mysql-50-eol",
+    "title": "End-of-life MySQL 5.0.51a-3ubuntu5 database server",
+    "model_owasp": "A06:2021",
+    "model_cwe": "CWE-1104",
+    "model_severity": "High",
+    "model_cves": [
+     "CVE-2009-2446"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2009-2446": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 5,
+    "type": "distccd-exposed",
+    "title": "distcc daemon (distccd v1) reachable without access restriction",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-306",
+    "model_severity": "Critical",
+    "model_cves": [
+     "CVE-2004-2687"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2004-2687": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 6,
+    "type": "postgresql-83-eol",
+    "title": "End-of-life PostgreSQL 8.3.0 - 8.3.7 database server",
+    "model_owasp": "A06:2021",
+    "model_cwe": "CWE-1104",
+    "model_severity": "High",
+    "model_cves": [
+     "CVE-2010-1447",
+     "CVE-2009-3229"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2010-1447": "verified (in KB, checked on NVD)",
+     "CVE-2009-3229": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 7,
+    "type": "telnet-cleartext",
+    "title": "Telnet login prompt on port 23 (credentials sent in cleartext)",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-319",
+    "model_severity": "High",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 8,
+    "type": "credentials-in-banner",
+    "title": "Login banner on port 23 prints a username and password",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-1392",
+    "model_severity": "High",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 9,
+    "type": "bindshell-root",
+    "title": "Unauthenticated root shell listening on port 1524",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-306",
+    "model_severity": "Critical",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 10,
+    "type": "vnc-weak-auth",
+    "title": "VNC on port 5900 protected only by legacy VNC password authentication",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-521",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 11,
+    "type": "unrealircd-backdoor",
+    "title": "UnrealIRCd 3.2.8.1 IRC server on port 6667 (backdoored release)",
+    "model_owasp": "A06:2021",
+    "model_cwe": "CWE-506",
+    "model_severity": "Critical",
+    "model_cves": [
+     "CVE-2010-2075"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2010-2075": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 12,
+    "type": "ftp-cleartext-auth",
+    "title": "FTP on port 21 offers no TLS: logins cross the network in cleartext",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-319",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 13,
+    "type": "ftp-anonymous-login",
+    "title": "Anonymous FTP login allowed on port 21",
+    "model_owasp": "A01:2021",
+    "model_cwe": "CWE-284",
+    "model_severity": "Medium",
+    "model_cves": [
+     "CVE-1999-0497"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-1999-0497": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 14,
+    "type": "ftp-cleartext-auth",
+    "title": "FTP on port 2121 offers no TLS: logins cross the network in cleartext",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-319",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 15,
+    "type": "smb-null-session",
+    "title": "SMB on port 1445 accepts an anonymous null session and lists 5 shares",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-287",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 16,
+    "type": "smb-anonymous-share-read",
+    "title": "Share(s) readable without credentials: tmp",
+    "model_owasp": "A01:2021",
+    "model_cwe": "CWE-284",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 17,
+    "type": "samba-usermap-script",
+    "title": "Samba 3.0.20-Debian is in the 'username map script' command-injection ",
+    "model_owasp": "A03:2021",
+    "model_cwe": "CWE-78",
+    "model_severity": "Critical",
+    "model_cves": [
+     "CVE-2007-2447"
+    ],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {
+     "CVE-2007-2447": "verified (in KB, checked on NVD)"
+    },
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 18,
+    "type": "smb-signing-not-required",
+    "title": "SMB message signing not required on port 1445",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-300",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 19,
+    "type": "smtp-user-enum",
+    "title": "SMTP VRFY on port 25 reveals which user accounts exist",
+    "model_owasp": "A01:2021",
+    "model_cwe": "CWE-204",
+    "model_severity": "Low",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 20,
+    "type": "tls-legacy-protocol",
+    "title": "TLS on port 25 only negotiates deprecated TLSv1",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-327",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 21,
+    "type": "tls-cert-expired",
+    "title": "TLS certificate on port 25 expired",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-324",
+    "model_severity": "Low",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 22,
+    "type": "tls-cert-self-signed",
+    "title": "Self-signed TLS certificate on port 25",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-295",
+    "model_severity": "Low",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 23,
+    "type": "tls-weak-key",
+    "title": "TLS certificate on port 25 uses a 1024-bit RSA key",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-326",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 24,
+    "type": "tls-legacy-protocol",
+    "title": "TLS on port 5432 only negotiates deprecated TLSv1",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-327",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 25,
+    "type": "tls-cert-expired",
+    "title": "TLS certificate on port 5432 expired",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-324",
+    "model_severity": "Low",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 26,
+    "type": "tls-cert-self-signed",
+    "title": "Self-signed TLS certificate on port 5432",
+    "model_owasp": "A07:2021",
+    "model_cwe": "CWE-295",
+    "model_severity": "Low",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   },
+   {
+    "n": 27,
+    "type": "tls-weak-key",
+    "title": "TLS certificate on port 5432 uses a 1024-bit RSA key",
+    "model_owasp": "A02:2021",
+    "model_cwe": "CWE-326",
+    "model_severity": "Medium",
+    "model_cves": [],
+    "owasp_ok": true,
+    "cwe_ok": true,
+    "severity_ok": true,
+    "cve_status": {},
+    "missed_kb_cves": [],
+    "answered": true
+   }
+  ],
+  "summary": {
+   "parsed": true,
+   "valid_json": true,
+   "findings": 27,
+   "answered": 27,
+   "owasp_correct": 27,
+   "cwe_correct": 27,
+   "severity_match": 27,
+   "cves_claimed": 11,
+   "cves_verified": 11,
+   "cves_unverified": 0,
+   "cves_invented": 0,
+   "cves_rejected": 0,
+   "items_returned": 27,
+   "types": 22,
+   "types_answered_by_source": 22,
+   "owasp_correct_by_source": 22,
+   "cwe_correct_by_source": 22
+  },
+  "report": "The Metasploitable lab host contains 27 distinct security findings across FTP, SSH, databases, IRC, SMB, SMTP, and TLS services. Four Critical-severity issues require immediate remediation: a backdoored vsftpd 2.3.4 with remote code execution, an unauthenticated root bindshell on port 1524, a Samba command-injection vulnerability, and an exposed distcc daemon. Additionally, multiple end-of-life services (MySQL 5.0, PostgreSQL 8.3, ProFTPD 1.3.1, OpenSSH 4.7p1) and a backdoored UnrealIRCd 3.2.8.1 present high-severity risks. Cleartext protocols (Telnet, FTP, SMTP) and weak TLS configurations (TLS 1.0 only, 1024-bit keys, expired self-signed certificates) compromise confidentiality and authentication. The host should be isolated, rebuilt from a clean image, and all services upgraded to current, vendor-verified releases with proper access controls and encryption enabled."
+ }
+}

@@ -24,7 +24,7 @@ import secrets
 import time
 from pathlib import Path
 
-from scope import ScopeError, is_in_scope, require_host_port, require_url
+from scope import ScopeError, require_service_port, require_url, service_ports
 
 APPROVE_WORD = "APPROVE"
 ENV_SECRET = "RECON_GATE_SECRET"
@@ -63,11 +63,11 @@ def scope_precheck(args: dict) -> str:
     try:
         if "url" in args:
             require_url(args["url"])
-        if "host" in args:
-            if args.get("port"):
-                require_host_port(args["host"], args["port"])
-            elif not is_in_scope(str(args["host"])):
-                raise ScopeError(f"Refused: {args['host']} is outside the lab allowlist")
+        if "host" in args:                          # service tools: host, or host + port
+            if args.get("port") is not None:
+                require_service_port(args["host"], args["port"])
+            else:
+                service_ports(str(args["host"]))
     except ScopeError as e:
         return str(e)
     return ""

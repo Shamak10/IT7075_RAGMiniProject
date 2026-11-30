@@ -13,3 +13,7 @@ matplotlib==3.11.2
 tabulate==0.10.0
 ipykernel==7.4.0
 nbconvert==7.17.2
+# Partner A (service scanners). python-nmap also needs the nmap binary: brew install nmap
+python-nmap==0.7.1
+impacket==0.13.1
+cryptography==50.0.2

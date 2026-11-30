@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 WEB_KB = HERE / "web_security_kb.md"
 WEB_KB_BASELINE = HERE / "kb_baseline" / "web_security_kb_course.md"
 SERVICE_KB = HERE / "cve_knowledge_base.md"
+SERVICE_KB_BASELINE = HERE / "kb_baseline" / "cve_knowledge_base_course.md"
 
 # The course KB has no id lines. This is our reading of which finding type each
 # of its 10 entries covers (title prefix -> ids), used only for the baseline.
@@ -31,6 +32,19 @@ BASELINE_IDS = {
     "SQL Injection": ["sql-injection"],
     "Cross-Site Scripting": ["xss"],
     "Directory and resource exposure via robots.txt": ["robots-disclosure"],
+    # course cve_knowledge_base.md (service side): only the version each entry names
+    "vsftpd 2.3.4": ["vsftpd-234-backdoor"],
+    "OpenSSH 7.2p2": ["openssh-user-enum"],        # its text covers "before 7.7"
+    "Apache httpd 2.4.49": ["apache-path-traversal"],
+    "Apache Log4j 2.14": ["log4shell"],
+    "Samba 3.5.0": ["samba-sambacry"],             # 3.5.0 to 4.6.4 only, not Samba 3.0.20
+    "Microsoft SMBv1": ["smbv1-eternalblue"],
+    "ProFTPD 1.3.5": ["proftpd-mod-copy"],         # mod_copy, not ProFTPD 1.3.1
+    "OpenSSL 1.0.1": ["openssl-heartbleed"],
+    "MySQL 5.5": ["mysql-auth-bypass"],            # 5.1 to 5.6, not MySQL 5.0
+    "Redis 4.0": ["redis-unauth"],
+    "PHP-CGI": ["php-cgi-arg-injection"],
+    "Telnet service": ["telnet-cleartext"],
 }
 
 FIELD_RE = re.compile(r"^(id|status|owasp|owasp_alt|cwe|cwe_alt|cves|severity|sources):\s*(.+)$")

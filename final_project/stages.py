@@ -42,6 +42,29 @@ STAGE2_PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 
+# Service side (Partner A): same JSON and scorer; the analyst role and the severity scale differ
+# (the service KB has a Critical level for unauthenticated remote code execution).
+SERVICE_JSON_SPEC = JSON_SPEC.replace("<High|Medium|Low|Info>", "<Critical|High|Medium|Low|Info>")
+_SVC_ROLE = ("You are a network security analyst writing up an authorized scan of the network "
+             "services (FTP, SSH, telnet, SMB, mail, databases, IRC, VNC, TLS) of a training lab. ")
+
+SERVICE_STAGE1_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", _SVC_ROLE + "Classify every finding."),
+    ("user", "Findings from the scanners:\n{findings}\n\n" + SERVICE_JSON_SPEC.replace("%s", "")
+             .replace("{", "{{").replace("}", "}}")),
+])
+
+SERVICE_STAGE2_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", _SVC_ROLE + "Use ONLY the retrieved knowledge-base entries below for OWASP, "
+               "CWE, severity, CVEs and fixes. If a finding's entry is NO KB MATCH, set owasp and "
+               "cwe to \"GAP\", cves to [], and say it needs research. Never add an identifier "
+               "that is not in its entry.\n\n# Retrieved knowledge-base entries\n{context}"),
+    ("user", "Findings from the scanners (each with the entry retrieved for it):\n{findings}\n\n"
+             + SERVICE_JSON_SPEC.replace("%s", ', "source": "<KB entry title, or GAP>"')
+             .replace("{", "{{").replace("}", "}}")),
+])
+
+
 def findings_block(findings: list[dict], matches: list[str] | None = None) -> str:
     lines = []
     for n, f in enumerate(findings, 1):
@@ -127,6 +150,26 @@ def nvd_exists(cve: str) -> bool | None:
     return ok
 
 
+_NVD_STATUS = HERE / "results" / "nvd_status.json"
+
+
+def nvd_rejected(cve: str) -> bool | None:
+    """Is this CVE id REJECTED on NVD (it exists as a record, but must not be cited)?
+    Cached separately from nvd_exists; None if NVD could not be reached."""
+    cache = json.loads(_NVD_STATUS.read_text()) if _NVD_STATUS.exists() else {}
+    if cve not in cache:
+        try:
+            with urllib.request.urlopen(
+                    f"https://services.nvd.nist.gov/rest/json/cves/2.0?cveId={cve}", timeout=20) as r:
+                vulns = json.load(r).get("vulnerabilities", [])
+        except Exception:
+            return None
+        cache[cve] = vulns[0]["cve"].get("vulnStatus", "") if vulns else "not found"
+        _NVD_STATUS.write_text(json.dumps(cache, indent=1))
+        time.sleep(6.5)
+    return cache[cve] == "Rejected"
+
+
 def score(text: str, findings: list[dict], entry_for_type: dict, check_nvd: bool = True) -> dict:
     """Compare a model's JSON with the KB's verified mapping for each finding type."""
     data = parse_json(text)
@@ -147,7 +190,9 @@ def score(text: str, findings: list[dict], entry_for_type: dict, check_nvd: bool
                 cve_status[c] = "verified (in KB, checked on NVD)"
             else:
                 ex = nvd_exists(c) if check_nvd else None
+                rejected = bool(ex) and nvd_rejected(c)
                 cve_status[c] = ("DOES NOT EXIST on NVD (invented)" if ex is False else
+                                 "REJECTED on NVD (must not be cited)" if rejected else
                                  "exists on NVD but not verified for this finding" if ex else
                                  "unverified (NVD not checked)")
         rows.append({
@@ -173,6 +218,7 @@ def score(text: str, findings: list[dict], entry_for_type: dict, check_nvd: bool
         "cves_verified": sum(s.startswith("verified") for s in claimed),
         "cves_unverified": sum(not s.startswith("verified") for s in claimed),
         "cves_invented": sum("invented" in s for s in claimed),
+        "cves_rejected": sum("REJECTED" in s for s in claimed),
     }
     summary.update(score_by_source(data, findings, entry_for_type))
     return {"parsed": True, "rows": rows, "summary": summary, "report": data.get("summary", "")}

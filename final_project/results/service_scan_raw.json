@@ -1,0 +1,367 @@
+[
+ {
+  "tool": "service_version_scan",
+  "target": "127.0.0.1",
+  "metasploit_echo": "auxiliary/scanner/portscan/tcp + db_nmap -sV",
+  "raw": [
+   "$ nmap -oX - -p 21,23,25,139,1445,1524,2121,2222,3306,3632,5432,5900,6667 -sT -sV -Pn -n --version-intensity 7 --host-timeout 300s 127.0.0.1  (54 s)",
+   "127.0.0.1:21                     open   ftp          vsftpd 2.3.4",
+   "127.0.0.1:23                     open   telnet       Linux telnetd",
+   "127.0.0.1:25                     open   smtp         Postfix smtpd",
+   "127.0.0.1:139                    open   netbios-ssn  Samba smbd 3.X - 4.X (workgroup: WORKGROUP)",
+   "127.0.0.1:1445 (container port 445) open   netbios-ssn  Samba smbd 3.X - 4.X (workgroup: WORKGROUP)",
+   "127.0.0.1:1524                   open   bindshell    Metasploitable root shell",
+   "127.0.0.1:2121                   open   ftp          ProFTPD 1.3.1",
+   "127.0.0.1:2222 (container port 22) open   ssh          OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)",
+   "127.0.0.1:3306                   open   mysql        MySQL 5.0.51a-3ubuntu5",
+   "127.0.0.1:3632                   open   distccd      distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))",
+   "127.0.0.1:5432                   open   postgresql   PostgreSQL DB 8.3.0 - 8.3.7",
+   "127.0.0.1:5900                   open   vnc          VNC (protocol 3.3)",
+   "127.0.0.1:6667                   open   irc          UnrealIRCd"
+  ],
+  "findings": [
+   {
+    "type": "vsftpd-234-backdoor",
+    "title": "vsftpd 2.3.4 on FTP: the release that shipped with a backdoor",
+    "evidence": "nmap -sV 21/tcp: ftp vsftpd 2.3.4",
+    "target": "127.0.0.1:21",
+    "tool": "service_version_scan"
+   },
+   {
+    "type": "proftpd-131-outdated",
+    "title": "Outdated ProFTPD 1.3.1 FTP server",
+    "evidence": "nmap -sV 2121/tcp: ftp ProFTPD 1.3.1",
+    "target": "127.0.0.1:2121",
+    "tool": "service_version_scan"
+   },
+   {
+    "type": "openssh-user-enum",
+    "title": "OpenSSH 4.7p1 Debian 8ubuntu1 is 7.7 or older: username enumeration",
+    "evidence": "nmap -sV 2222/tcp: ssh OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)",
+    "target": "127.0.0.1:2222",
+    "tool": "service_version_scan"
+   },
+   {
+    "type": "mysql-50-eol",
+    "title": "End-of-life MySQL 5.0.51a-3ubuntu5 database server",
+    "evidence": "nmap -sV 3306/tcp: mysql MySQL 5.0.51a-3ubuntu5",
+    "target": "127.0.0.1:3306",
+    "tool": "service_version_scan"
+   },
+   {
+    "type": "distccd-exposed",
+    "title": "distcc daemon (distccd v1) reachable without access restriction",
+    "evidence": "nmap -sV 3632/tcp: distccd distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))",
+    "target": "127.0.0.1:3632",
+    "tool": "service_version_scan"
+   },
+   {
+    "type": "postgresql-83-eol",
+    "title": "End-of-life PostgreSQL 8.3.0 - 8.3.7 database server",
+    "evidence": "nmap -sV 5432/tcp: postgresql PostgreSQL DB 8.3.0 - 8.3.7",
+    "target": "127.0.0.1:5432",
+    "tool": "service_version_scan"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 53.9
+ },
+ {
+  "tool": "banner_grab",
+  "target": "127.0.0.1:23",
+  "metasploit_echo": "auxiliary/scanner/telnet/telnet_version + vnc/vnc_none_auth + banner checks",
+  "raw": [
+   "connect 127.0.0.1:23",
+   "announced (620 bytes): _                  _       _ _        _     _      ____  . | _ __ ___   ___| |_ __ _ ___ _ __ | | ___ (_) |_ __ _| |__ | | ___|___ \\ . | | '_ ` _ \\ / _ \\ __/ _` / __| '_ \\| |/ _ \\| | __/ _` | '_ \\| |/ _ \\ __) |. | | | | | | |  __/ || (_| \\__ \\ |_) | | (_) | | || (_| | |_) | |  __// __/ . | |_| |_| |_|\\___|\\__\\__,_|___/ .__/|_|\\___/|_|\\__\\__,_|_.__/|_|\\___|_____|. | |_|                                          . | . | . | Warning: Never expose this VM to an untrusted network!. | . | Contact: msfdev[at]metasploit.com. | . | Login with msfadmin/msfadmin to get started. | . | . | metasploitable login:"
+  ],
+  "findings": [
+   {
+    "type": "telnet-cleartext",
+    "title": "Telnet login prompt on port 23 (credentials sent in cleartext)",
+    "evidence": "server negotiated telnet options, printed a 620-byte banner and prompted 'metasploitable login:'",
+    "target": "127.0.0.1:23",
+    "tool": "banner_grab"
+   },
+   {
+    "type": "credentials-in-banner",
+    "title": "Login banner on port 23 prints a username and password",
+    "evidence": "banner text: '...Login with msfadmin/msfadmin...'",
+    "target": "127.0.0.1:23",
+    "tool": "banner_grab"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 6.1
+ },
+ {
+  "tool": "banner_grab",
+  "target": "127.0.0.1:1524",
+  "metasploit_echo": "auxiliary/scanner/telnet/telnet_version + vnc/vnc_none_auth + banner checks",
+  "raw": [
+   "connect 127.0.0.1:1524",
+   "announced (23 bytes): root@metasploitable:/#"
+  ],
+  "findings": [
+   {
+    "type": "bindshell-root",
+    "title": "Unauthenticated root shell listening on port 1524",
+    "evidence": "on connect, before any input, the service printed the shell prompt 'root@metasploitable:/#'",
+    "target": "127.0.0.1:1524",
+    "tool": "banner_grab"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.8
+ },
+ {
+  "tool": "banner_grab",
+  "target": "127.0.0.1:5900",
+  "metasploit_echo": "auxiliary/scanner/telnet/telnet_version + vnc/vnc_none_auth + banner checks",
+  "raw": [
+   "connect 127.0.0.1:5900",
+   "announced (12 bytes): RFB 003.003",
+   "RFB 3.3 security type offered: 2 = VNC Authentication"
+  ],
+  "findings": [
+   {
+    "type": "vnc-weak-auth",
+    "title": "VNC on port 5900 protected only by legacy VNC password authentication",
+    "evidence": "RFB 003.003 handshake; the only security type offered is 2 (VNC Authentication, DES challenge, 8-character password)",
+    "target": "127.0.0.1:5900",
+    "tool": "banner_grab"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.5
+ },
+ {
+  "tool": "banner_grab",
+  "target": "127.0.0.1:6667",
+  "metasploit_echo": "auxiliary/scanner/telnet/telnet_version + vnc/vnc_none_auth + banner checks",
+  "raw": [
+   "connect 127.0.0.1:6667",
+   "announced (174 bytes): :irc.Metasploitable.LAN NOTICE AUTH :*** Looking up your hostname.... | :irc.Metasploitable.LAN NOTICE AUTH :*** Couldn't resolve your hostname; using your IP address instead.",
+   "after IRC registration: Your host is irc.Metasploitable.LAN, running version Unreal3.2.8.1"
+  ],
+  "findings": [
+   {
+    "type": "unrealircd-backdoor",
+    "title": "UnrealIRCd 3.2.8.1 IRC server on port 6667 (backdoored release)",
+    "evidence": "IRC 002 reply: 'Your host is irc.Metasploitable.LAN, running version Unreal3.2.8.1'",
+    "target": "127.0.0.1:6667",
+    "tool": "banner_grab"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 1.0
+ },
+ {
+  "tool": "ftp_anonymous_check",
+  "target": "127.0.0.1:21",
+  "metasploit_echo": "auxiliary/scanner/ftp/anonymous + auxiliary/scanner/ftp/ftp_version",
+  "raw": [
+   "connect 127.0.0.1:21",
+   "banner: 220 (vsFTPd 2.3.4)",
+   "FEAT: EPRT, EPSV, MDTM, PASV, REST STREAM, SIZE, TVFS, UTF8",
+   "USER anonymous / PASS <email> -> 230 Login successful.",
+   "SYST -> 215 UNIX Type: L8",
+   "PWD  -> 257 \"/\""
+  ],
+  "findings": [
+   {
+    "type": "ftp-cleartext-auth",
+    "title": "FTP on port 21 offers no TLS: logins cross the network in cleartext",
+    "evidence": "FEAT lists no AUTH TLS (EPRT, EPSV, MDTM, PASV, REST STREAM, SIZE, TVFS, UTF8)",
+    "target": "127.0.0.1:21",
+    "tool": "ftp_anonymous_check"
+   },
+   {
+    "type": "ftp-anonymous-login",
+    "title": "Anonymous FTP login allowed on port 21",
+    "evidence": "USER anonymous accepted: '230 Login successful.'",
+    "target": "127.0.0.1:21",
+    "tool": "ftp_anonymous_check"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.1
+ },
+ {
+  "tool": "ftp_anonymous_check",
+  "target": "127.0.0.1:2121",
+  "metasploit_echo": "auxiliary/scanner/ftp/anonymous + auxiliary/scanner/ftp/ftp_version",
+  "raw": [
+   "connect 127.0.0.1:2121",
+   "banner: 220 ProFTPD 1.3.1 Server (Debian) [::ffff:172.17.0.3]",
+   "FEAT: MDTM, REST STREAM, SIZE",
+   "USER anonymous -> refused: 530 Login incorrect."
+  ],
+  "findings": [
+   {
+    "type": "ftp-cleartext-auth",
+    "title": "FTP on port 2121 offers no TLS: logins cross the network in cleartext",
+    "evidence": "FEAT lists no AUTH TLS (MDTM, REST STREAM, SIZE)",
+    "target": "127.0.0.1:2121",
+    "tool": "ftp_anonymous_check"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.1
+ },
+ {
+  "tool": "smb_enum_shares",
+  "target": "127.0.0.1:1445",
+  "metasploit_echo": "auxiliary/scanner/smb/smb_version + auxiliary/scanner/smb/smb_enumshares",
+  "raw": [
+   "connect 127.0.0.1:1445 (container port 445) (SMB, null session: user '' password '')",
+   "dialect 'NT LM 0.12'; native OS 'Unix'; native LAN manager 'Samba 3.0.20-Debian'; domain ''; name 'METASPLOITABLE'; signing required: False",
+   "shares: print$ (type 0x0, 'Printer Drivers'); tmp (type 0x0, 'oh noes!'); opt (type 0x0, ''); IPC$ (type 0x3, 'IPC Service (metasploitable server (Samba 3.0.20-Debian))'); ADMIN$ (type 0x3, 'IPC Service (metasploitable server (Samba 3.0.20-Debian))')",
+   "  \\\\print$: anonymous read denied (SMB SessionError: code: 0xc0000022 - STATUS_ACCESS_DENIED - )",
+   "  \\\\tmp: anonymous READ ok, 7 entries: .X11-unix, .X0-lock, .ICE-unix, 826.jsvc_up, 810.jsvc_up, 1582.jsvc_up, 1823.jsvc_up",
+   "  \\\\opt: anonymous read denied (SMB SessionError: code: 0xc0000022 - STATUS_ACCESS_DENIED - )"
+  ],
+  "findings": [
+   {
+    "type": "smb-null-session",
+    "title": "SMB on port 1445 accepts an anonymous null session and lists 5 shares",
+    "evidence": "null session login succeeded; shares: print$, tmp, opt, IPC$, ADMIN$",
+    "target": "127.0.0.1:1445",
+    "tool": "smb_enum_shares"
+   },
+   {
+    "type": "smb-anonymous-share-read",
+    "title": "Share(s) readable without credentials: tmp",
+    "evidence": "anonymous directory listing succeeded on tmp",
+    "target": "127.0.0.1:1445",
+    "tool": "smb_enum_shares"
+   },
+   {
+    "type": "samba-usermap-script",
+    "title": "Samba 3.0.20-Debian is in the 'username map script' command-injection range (3.0.0 to 3.0.25rc3)",
+    "evidence": "SMB session setup native LAN manager: 'Samba 3.0.20-Debian'",
+    "target": "127.0.0.1:1445",
+    "tool": "smb_enum_shares"
+   },
+   {
+    "type": "smb-signing-not-required",
+    "title": "SMB message signing not required on port 1445",
+    "evidence": "server security mode: signing enabled but not required",
+    "target": "127.0.0.1:1445",
+    "tool": "smb_enum_shares"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.3
+ },
+ {
+  "tool": "smtp_user_enum",
+  "target": "127.0.0.1:25",
+  "metasploit_echo": "auxiliary/scanner/smtp/smtp_version + auxiliary/scanner/smtp/smtp_enum",
+  "raw": [
+   "connect 127.0.0.1:25",
+   "banner: 220 metasploitable.localdomain ESMTP Postfix (Ubuntu)",
+   "EHLO -> 250: PIPELINING, SIZE 10240000, VRFY, ETRN, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN",
+   "VRFY root -> 252 2.0.0 root",
+   "VRFY nosuchuser1be862 -> 550 5.1.1 <nosuchuser1be862>: Recipient address rejected: User unknown in local recipient table"
+  ],
+  "findings": [
+   {
+    "type": "smtp-user-enum",
+    "title": "SMTP VRFY on port 25 reveals which user accounts exist",
+    "evidence": "VRFY root -> 252, VRFY nosuchuser1be862 -> 550",
+    "target": "127.0.0.1:25",
+    "tool": "smtp_user_enum"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.1
+ },
+ {
+  "tool": "tls_probe",
+  "target": "127.0.0.1:25",
+  "metasploit_echo": "auxiliary/scanner/ssl/ssl_version",
+  "raw": [
+   "connect 127.0.0.1:25",
+   "modern handshake (TLS 1.2+): FAILED (UNEXPECTED_EOF_WHILE_READING)",
+   "legacy handshake (TLS 1.0+ allowed): OK, TLSv1 DHE-RSA-AES256-SHA",
+   "3DES-only handshake: NOT TESTED (this client's OpenSSL 3.5.9 29 Sep 2026 offers no 3DES suites)",
+   "certificate: subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'; issuer 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'; valid 2010-03-17 to 2010-04-16; RSAPublicKey 1024 bits; sha1"
+  ],
+  "findings": [
+   {
+    "type": "tls-legacy-protocol",
+    "title": "TLS on port 25 only negotiates deprecated TLSv1",
+    "evidence": "TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA",
+    "target": "127.0.0.1:25",
+    "tool": "tls_probe"
+   },
+   {
+    "type": "tls-cert-expired",
+    "title": "TLS certificate on port 25 expired",
+    "evidence": "notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')",
+    "target": "127.0.0.1:25",
+    "tool": "tls_probe"
+   },
+   {
+    "type": "tls-cert-self-signed",
+    "title": "Self-signed TLS certificate on port 25",
+    "evidence": "subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'",
+    "target": "127.0.0.1:25",
+    "tool": "tls_probe"
+   },
+   {
+    "type": "tls-weak-key",
+    "title": "TLS certificate on port 25 uses a 1024-bit RSA key",
+    "evidence": "public key 1024 bits (minimum 2048)",
+    "target": "127.0.0.1:25",
+    "tool": "tls_probe"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 3.2
+ },
+ {
+  "tool": "tls_probe",
+  "target": "127.0.0.1:5432",
+  "metasploit_echo": "auxiliary/scanner/ssl/ssl_version",
+  "raw": [
+   "connect 127.0.0.1:5432",
+   "modern handshake (TLS 1.2+): FAILED (SSLV3_ALERT_HANDSHAKE_FAILURE)",
+   "legacy handshake (TLS 1.0+ allowed): OK, TLSv1 DHE-RSA-AES256-SHA",
+   "3DES-only handshake: NOT TESTED (this client's OpenSSL 3.5.9 29 Sep 2026 offers no 3DES suites)",
+   "certificate: subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'; issuer 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'; valid 2010-03-17 to 2010-04-16; RSAPublicKey 1024 bits; sha1"
+  ],
+  "findings": [
+   {
+    "type": "tls-legacy-protocol",
+    "title": "TLS on port 5432 only negotiates deprecated TLSv1",
+    "evidence": "TLS 1.2+ handshake failed; with TLS 1.0 allowed it negotiated TLSv1 DHE-RSA-AES256-SHA",
+    "target": "127.0.0.1:5432",
+    "tool": "tls_probe"
+   },
+   {
+    "type": "tls-cert-expired",
+    "title": "TLS certificate on port 5432 expired",
+    "evidence": "notAfter 2010-04-16 (subject 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain')",
+    "target": "127.0.0.1:5432",
+    "tool": "tls_probe"
+   },
+   {
+    "type": "tls-cert-self-signed",
+    "title": "Self-signed TLS certificate on port 5432",
+    "evidence": "subject == issuer == 'organizationName=OCOSA, commonName=ubuntu804-base.localdomain'",
+    "target": "127.0.0.1:5432",
+    "tool": "tls_probe"
+   },
+   {
+    "type": "tls-weak-key",
+    "title": "TLS certificate on port 5432 uses a 1024-bit RSA key",
+    "evidence": "public key 1024 bits (minimum 2048)",
+    "target": "127.0.0.1:5432",
+    "tool": "tls_probe"
+   }
+  ],
+  "lab": "metasploitable",
+  "seconds": 0.1
+ }
+]

@@ -13,11 +13,11 @@ Every call, refused or not, is appended to results/server_audit.jsonl.
 Knowledge tools (lookup_web_kb, lookup_service_kb) only read local Markdown
 files and never touch the network, so they need no approval.
 
-Partner A: put your scanners in service_scanners.py with a SCANNERS dict
-{name: function}. Each function takes `host` (and `port` if it needs one), checks
-scope on its first line with scope.require_host_port, and returns the same
-result dict as web_scanners (use web_scanners.format_result to print it). They
-are registered below automatically, behind the same two brakes.
+Partner A's scanners live in service_scanners.py (SCANNERS dict). Each takes
+`host` (and a required `port`; a default would be filled in by the MCP layer and
+break the token match), checks scope on its first line with
+scope.require_service_port, and returns the same result dict as web_scanners.
+They are registered below automatically, behind the same two brakes.
 """
 import functools
 import inspect

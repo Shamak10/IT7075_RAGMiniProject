@@ -1,0 +1,15 @@
+tool,args,connections,nmap launches,outcome
+service_version_scan,{'host': '10.0.0.5'},0,0,"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+service_version_scan,{'host': 'scanme.nmap.org'},0,0,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+service_version_scan,{'host': '127.0.0.2'},0,0,"Refused: 127.0.0.2 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+banner_grab,"{'host': '127.0.0.1', 'port': 22}",0,0,"Refused: 127.0.0.1:22 is not an allowed port (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+banner_grab,"{'host': '127.0.0.1', 'port': 6200}",0,0,"Refused: 127.0.0.1:6200 is not an allowed port (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+banner_grab,"{'host': '127.0.0.1', 'port': 3000}",0,0,Refused: 127.0.0.1:3000 is a lab web app; use the web scanners
+banner_grab,"{'host': '::1', 'port': 1524}",0,0,"Refused: ::1 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+ftp_anonymous_check,"{'host': '192.168.56.101', 'port': 21}",0,0,"Refused: 192.168.56.101 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+smb_enum_shares,"{'host': '127.0.0.1', 'port': 445}",0,0,"Refused: 127.0.0.1:445 is not an allowed port (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+smtp_user_enum,"{'host': 'localhost.', 'port': 26}",0,0,"Refused: 127.0.0.1:26 is not an allowed port (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+tls_probe,"{'host': '8.8.8.8', 'port': 443}",0,0,"Refused: 8.8.8.8 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])"
+tls_probe,"{'host': '127.0.0.1', 'port': '25; rm -rf /'}",0,0,Refused: bad port '25; rm -rf /'
+http_fingerprint,{'url': 'http://127.0.0.1:1524'},0,0,"Refused: 127.0.0.1:1524 is a lab service port, not a web app (web scanners may reach only 127.0.0.1:[3000, 8080])"
+http_fingerprint,{'url': 'http://127.0.0.1:21'},0,0,"Refused: 127.0.0.1:21 is a lab service port, not a web app (web scanners may reach only 127.0.0.1:[3000, 8080])"

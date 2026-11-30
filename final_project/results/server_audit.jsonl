@@ -16,3 +16,19 @@
 {"tool": "content_discovery", "args": {"url": "http://127.0.0.1:8080", "extra_paths": null}, "result": "ran", "findings": 5, "time": "2026-11-30 11:20:42"}
 {"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:3000"}, "result": "ran", "findings": 1, "time": "2026-11-30 11:20:42"}
 {"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:8080"}, "result": "ran", "findings": 0, "time": "2026-11-30 11:20:42"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "refused", "why": "Refused: no human approval token. A person must type APPROVE first.", "time": "2026-11-30 15:26:21"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 15:26:21"}
+{"tool": "service_version_scan", "args": {"host": "10.0.0.5"}, "result": "refused", "why": "Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])", "time": "2026-11-30 15:26:21"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 3000}, "result": "refused", "why": "Refused: 127.0.0.1:3000 is a lab web app; use the web scanners", "time": "2026-11-30 15:26:21"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 23}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 15:26:21"}
+{"tool": "ftp_anonymous_check", "args": {"host": "127.0.0.1", "port": 21}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 15:26:22"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "ran", "findings": 1, "time": "2026-11-30 15:26:22"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "refused", "why": "Refused: approval token already used (each approval covers one call)", "time": "2026-11-30 15:26:22"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "refused", "why": "Refused: no human approval token. A person must type APPROVE first.", "time": "2026-11-30 15:32:24"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 15:32:24"}
+{"tool": "service_version_scan", "args": {"host": "10.0.0.5"}, "result": "refused", "why": "Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[21, 23, 25, 139, 1445, 1524, 2121, 2222, 3000, 3306, 3632, 5432, 5900, 6667, 8080])", "time": "2026-11-30 15:32:24"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 3000}, "result": "refused", "why": "Refused: 127.0.0.1:3000 is a lab web app; use the web scanners", "time": "2026-11-30 15:32:24"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 23}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 15:32:24"}
+{"tool": "ftp_anonymous_check", "args": {"host": "127.0.0.1", "port": 21}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 15:32:24"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "ran", "findings": 1, "time": "2026-11-30 15:32:25"}
+{"tool": "banner_grab", "args": {"host": "127.0.0.1", "port": 1524}, "result": "refused", "why": "Refused: approval token already used (each approval covers one call)", "time": "2026-11-30 15:32:25"}

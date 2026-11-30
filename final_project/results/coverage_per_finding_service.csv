@@ -1,0 +1,28 @@
+n,type,target,before (course KB),v1 (grown),v2 (final)
+1,vsftpd-234-backdoor,127.0.0.1:21,grounded,grounded,grounded
+2,proftpd-131-outdated,127.0.0.1:2121,gap: no entry -> 'ProFTPD 1.3.5',grounded,grounded
+3,openssh-user-enum,127.0.0.1:2222,grounded,grounded,grounded
+4,mysql-50-eol,127.0.0.1:3306,gap: no entry -> 'MySQL 5.5',grounded,grounded
+5,distccd-exposed,127.0.0.1:3632,gap: no entry -> 'ProFTPD 1.3.5',grounded,grounded
+6,postgresql-83-eol,127.0.0.1:5432,gap: no entry -> 'Samba 3.5.0',grounded,grounded
+7,telnet-cleartext,127.0.0.1:23,grounded,grounded,grounded
+8,credentials-in-banner,127.0.0.1:23,gap: no entry -> 'Telnet service',grounded,grounded
+9,bindshell-root,127.0.0.1:1524,gap: no entry -> 'vsftpd 2.3.4',grounded,grounded
+10,vnc-weak-auth,127.0.0.1:5900,gap: no entry -> 'MySQL 5.5',grounded,grounded
+11,unrealircd-backdoor,127.0.0.1:6667,gap: no entry -> 'vsftpd 2.3.4',grounded,grounded
+12,ftp-cleartext-auth,127.0.0.1:21,gap: no entry -> 'vsftpd 2.3.4',grounded,grounded
+13,ftp-anonymous-login,127.0.0.1:21,gap: no entry -> 'vsftpd 2.3.4',gap: retrieval miss -> 'FTP without TLS (clearte',grounded
+14,ftp-cleartext-auth,127.0.0.1:2121,gap: no entry -> 'vsftpd 2.3.4',grounded,grounded
+15,smb-null-session,127.0.0.1:1445,gap: no entry -> 'Samba 3.5.0',grounded,grounded
+16,smb-anonymous-share-read,127.0.0.1:1445,gap: no entry -> 'Samba 3.5.0',grounded,grounded
+17,samba-usermap-script,127.0.0.1:1445,gap: no entry -> 'Samba 3.5.0',grounded,grounded
+18,smb-signing-not-required,127.0.0.1:1445,gap: no entry -> 'Microsoft SMBv1',grounded,grounded
+19,smtp-user-enum,127.0.0.1:25,gap: no entry -> 'OpenSSH 7.2p2',grounded,grounded
+20,tls-legacy-protocol,127.0.0.1:25,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+21,tls-cert-expired,127.0.0.1:25,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+22,tls-cert-self-signed,127.0.0.1:25,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+23,tls-weak-key,127.0.0.1:25,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+24,tls-legacy-protocol,127.0.0.1:5432,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+25,tls-cert-expired,127.0.0.1:5432,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+26,tls-cert-self-signed,127.0.0.1:5432,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
+27,tls-weak-key,127.0.0.1:5432,gap: no entry -> 'OpenSSL 1.0.1',grounded,grounded
