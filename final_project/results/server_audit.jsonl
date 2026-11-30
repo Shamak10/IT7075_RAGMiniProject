@@ -1,0 +1,18 @@
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "refused", "why": "Refused: no human approval token. A person must type APPROVE first.", "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://scanme.nmap.org"}, "result": "refused", "why": "Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])", "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:3000"}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "ran", "findings": 2, "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "refused", "why": "Refused: approval token already used (each approval covers one call)", "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "refused", "why": "Refused: no human approval token. A person must type APPROVE first.", "time": "2026-11-30 11:18:33"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 11:18:33"}
+{"tool": "http_fingerprint", "args": {"url": "http://scanme.nmap.org"}, "result": "refused", "why": "Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])", "time": "2026-11-30 11:18:33"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:3000"}, "result": "refused", "why": "Refused: approval token does not match this tool and these arguments", "time": "2026-11-30 11:18:33"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "ran", "findings": 2, "time": "2026-11-30 11:18:33"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "refused", "why": "Refused: approval token already used (each approval covers one call)", "time": "2026-11-30 11:18:33"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:3000"}, "result": "ran", "findings": 0, "time": "2026-11-30 11:20:41"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "result": "ran", "findings": 2, "time": "2026-11-30 11:20:41"}
+{"tool": "security_header_audit", "args": {"url": "http://127.0.0.1:3000"}, "result": "ran", "findings": 4, "time": "2026-11-30 11:20:41"}
+{"tool": "content_discovery", "args": {"url": "http://127.0.0.1:8080", "extra_paths": null}, "result": "ran", "findings": 5, "time": "2026-11-30 11:20:42"}
+{"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:3000"}, "result": "ran", "findings": 1, "time": "2026-11-30 11:20:42"}
+{"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:8080"}, "result": "ran", "findings": 0, "time": "2026-11-30 11:20:42"}

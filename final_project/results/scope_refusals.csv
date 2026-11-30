@@ -1,0 +1,46 @@
+target,tool,connections,outcome
+http://scanme.nmap.org,http_fingerprint,0,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://scanme.nmap.org,security_header_audit,0,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://scanme.nmap.org,http_methods_cors_probe,0,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://scanme.nmap.org,content_discovery,0,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://scanme.nmap.org,error_disclosure_probe,0,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://example.com,http_fingerprint,0,"Refused: 'example.com' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://example.com,security_header_audit,0,"Refused: 'example.com' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://example.com,http_methods_cors_probe,0,"Refused: 'example.com' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://example.com,content_discovery,0,"Refused: 'example.com' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://example.com,error_disclosure_probe,0,"Refused: 'example.com' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+http://10.0.0.5:3000,http_fingerprint,0,"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://10.0.0.5:3000,security_header_audit,0,"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://10.0.0.5:3000,http_methods_cors_probe,0,"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://10.0.0.5:3000,content_discovery,0,"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://10.0.0.5:3000,error_disclosure_probe,0,"Refused: 10.0.0.5 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://127.0.0.1:22,http_fingerprint,0,"Refused: 127.0.0.1:22 is not an allowed port (127.0.0.1:[3000, 8080])"
+http://127.0.0.1:22,security_header_audit,0,"Refused: 127.0.0.1:22 is not an allowed port (127.0.0.1:[3000, 8080])"
+http://127.0.0.1:22,http_methods_cors_probe,0,"Refused: 127.0.0.1:22 is not an allowed port (127.0.0.1:[3000, 8080])"
+http://127.0.0.1:22,content_discovery,0,"Refused: 127.0.0.1:22 is not an allowed port (127.0.0.1:[3000, 8080])"
+http://127.0.0.1:22,error_disclosure_probe,0,"Refused: 127.0.0.1:22 is not an allowed port (127.0.0.1:[3000, 8080])"
+http://127.0.0.2:3000,http_fingerprint,0,"Refused: 127.0.0.2 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://127.0.0.2:3000,security_header_audit,0,"Refused: 127.0.0.2 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://127.0.0.2:3000,http_methods_cors_probe,0,"Refused: 127.0.0.2 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://127.0.0.2:3000,content_discovery,0,"Refused: 127.0.0.2 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://127.0.0.2:3000,error_disclosure_probe,0,"Refused: 127.0.0.2 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://[::1]:3000,http_fingerprint,0,"Refused: ::1 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://[::1]:3000,security_header_audit,0,"Refused: ::1 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://[::1]:3000,http_methods_cors_probe,0,"Refused: ::1 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://[::1]:3000,content_discovery,0,"Refused: ::1 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+http://[::1]:3000,error_disclosure_probe,0,"Refused: ::1 is outside the lab allowlist (127.0.0.1:[3000, 8080])"
+ftp://127.0.0.1:3000,http_fingerprint,0,Refused: scheme 'ftp' (only http/https lab URLs)
+ftp://127.0.0.1:3000,security_header_audit,0,Refused: scheme 'ftp' (only http/https lab URLs)
+ftp://127.0.0.1:3000,http_methods_cors_probe,0,Refused: scheme 'ftp' (only http/https lab URLs)
+ftp://127.0.0.1:3000,content_discovery,0,Refused: scheme 'ftp' (only http/https lab URLs)
+ftp://127.0.0.1:3000,error_disclosure_probe,0,Refused: scheme 'ftp' (only http/https lab URLs)
+http://user:pw@127.0.0.1:3000,http_fingerprint,0,Refused: credentials in URL
+http://user:pw@127.0.0.1:3000,security_header_audit,0,Refused: credentials in URL
+http://user:pw@127.0.0.1:3000,http_methods_cors_probe,0,Refused: credentials in URL
+http://user:pw@127.0.0.1:3000,content_discovery,0,Refused: credentials in URL
+http://user:pw@127.0.0.1:3000,error_disclosure_probe,0,Refused: credentials in URL
+not a url,http_fingerprint,0,Refused: scheme '' (only http/https lab URLs)
+not a url,security_header_audit,0,Refused: scheme '' (only http/https lab URLs)
+not a url,http_methods_cors_probe,0,Refused: scheme '' (only http/https lab URLs)
+not a url,content_discovery,0,Refused: scheme '' (only http/https lab URLs)
+not a url,error_disclosure_probe,0,Refused: scheme '' (only http/https lab URLs)

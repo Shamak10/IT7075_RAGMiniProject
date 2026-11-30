@@ -1,0 +1,29 @@
+n,type,lab,before (course KB),v1 (grown),v2 (final)
+1,cleartext-http,juice-shop,grounded,grounded,grounded
+2,missing-hsts,juice-shop,grounded,grounded,grounded
+3,missing-csp,juice-shop,grounded,grounded,grounded
+4,missing-referrer-policy,juice-shop,gap: no entry -> 'Missing Strict-Transport-Sec',grounded,grounded
+5,cors-wildcard,juice-shop,gap: no entry -> 'Server and technology versio',grounded,grounded
+6,robots-disclosure,juice-shop,grounded,grounded,grounded
+7,directory-listing,juice-shop,gap: no entry -> 'Directory and resource expos',grounded,grounded
+8,backup-file-exposed,juice-shop,gap: no entry -> 'Directory and resource expos',grounded,grounded
+9,metrics-exposed,juice-shop,gap: no entry -> 'Server and technology versio',grounded,grounded
+10,api-docs-exposed,juice-shop,gap: no entry -> 'Outdated PHP (end of life)',grounded,grounded
+11,verbose-error,juice-shop,gap: no entry -> 'Server and technology versio',grounded,grounded
+12,server-version-disclosure,dvwa,grounded,gap: retrieval miss -> 'Outdated Apache HTTP Server ',grounded
+13,outdated-apache-httpd,dvwa,gap: no entry -> 'Outdated PHP (end of life)',grounded,grounded
+14,cleartext-http,dvwa,grounded,grounded,grounded
+15,missing-hsts,dvwa,grounded,grounded,grounded
+16,missing-csp,dvwa,grounded,grounded,grounded
+17,missing-x-frame-options,dvwa,grounded,grounded,grounded
+18,missing-x-content-type-options,dvwa,grounded,grounded,grounded
+19,missing-referrer-policy,dvwa,gap: no entry -> 'Missing Strict-Transport-Sec',grounded,grounded
+20,cookie-missing-httponly,dvwa,gap: no entry -> 'Missing Content-Security-Pol',grounded,grounded
+21,cookie-missing-samesite,dvwa,gap: no entry -> 'Missing X-Frame-Options head',grounded,grounded
+22,cookie-missing-httponly,dvwa,gap: no entry -> 'Missing Content-Security-Pol',grounded,grounded
+23,cookie-missing-samesite,dvwa,gap: no entry -> 'Missing X-Frame-Options head',grounded,grounded
+24,directory-listing,dvwa,gap: no entry -> 'Directory and resource expos',grounded,grounded
+25,directory-listing,dvwa,gap: no entry -> 'Directory and resource expos',grounded,grounded
+26,exposed-setup-page,dvwa,gap: no entry -> 'SQL Injection',grounded,grounded
+27,outdated-php,dvwa,grounded,grounded,grounded
+28,sensitive-file-exposed,dvwa,gap: no entry -> 'Outdated PHP (end of life)',grounded,grounded

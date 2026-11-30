@@ -1,0 +1,10 @@
+# secrets: the API key lives in .env and must never be committed
+.env
+
+# Python / notebook clutter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# per-run server log
+results/recon_server_stderr.log

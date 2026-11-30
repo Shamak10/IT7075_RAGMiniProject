@@ -1,0 +1,29 @@
+n,lab,tool,type,title,evidence
+1,juice-shop,security_header_audit,cleartext-http,Site served over cleartext HTTP (no TLS),"scheme=http, status 200"
+2,juice-shop,security_header_audit,missing-hsts,Missing security header: Strict-Transport-Security,Strict-Transport-Security absent from 200 response
+3,juice-shop,security_header_audit,missing-csp,Missing security header: Content-Security-Policy,Content-Security-Policy absent from 200 response
+4,juice-shop,security_header_audit,missing-referrer-policy,Missing security header: Referrer-Policy,Referrer-Policy absent from 200 response
+5,juice-shop,http_methods_cors_probe,cors-wildcard,CORS allows any origin (wildcard),"Access-Control-Allow-Origin: *; preflight allows GET,HEAD,PUT,PATCH,POST,DELETE"
+6,juice-shop,content_discovery,robots-disclosure,robots.txt advertises hidden paths: /ftp,robots.txt: User-agent: * | Disallow: /ftp
+7,juice-shop,content_discovery,directory-listing,Directory listing enabled at /ftp/,"'Index of /ftp' page lists 11 entries: quarantine, acquisitions.md, announcement_encrypted.md, coupons_2013.md.bak, eastere.gg, encrypt.pyc, incident-support.kdbx, legal.md, package-lock.json.bak, package.json.bak, suspicious_errors.yml"
+8,juice-shop,content_discovery,backup-file-exposed,"Backup/sensitive files listed in /ftp/: coupons_2013.md.bak, incident-support.kdbx, package-lock.json.bak, package.json.bak","listing of /ftp/ contains ['coupons_2013.md.bak', 'incident-support.kdbx', 'package-lock.json.bak', 'package.json.bak']"
+9,juice-shop,content_discovery,metrics-exposed,Unauthenticated metrics endpoint /metrics,"Prometheus exposition format, 51 metric families"
+10,juice-shop,content_discovery,api-docs-exposed,API documentation exposed at /api-docs/,Swagger/OpenAPI documentation
+11,juice-shop,error_disclosure_probe,verbose-error,"Verbose error pages (2 of 4 probes): Node.js stack trace with server file paths, framework name and version in error page",500 response: Error: Unexpected path: /rest/nope-0bb3e8c3d1 OWASP Juice Shop (Express ^4.22.1) 500 Error: Unexpected path: /rest/nope-0bb3e8c3d1 at /juice-shop/build/routes/angular.js:18:18 at /juice- ... at /juice-shop/build/routes/angular.js:18
+12,dvwa,http_fingerprint,server-version-disclosure,Server header discloses version: Apache/2.4.25 (Debian),Server: Apache/2.4.25 (Debian)
+13,dvwa,http_fingerprint,outdated-apache-httpd,Outdated Apache 2.4.25 (oldest maintained: 2.4.62),Server: Apache/2.4.25 (Debian)
+14,dvwa,security_header_audit,cleartext-http,Site served over cleartext HTTP (no TLS),"scheme=http, status 200"
+15,dvwa,security_header_audit,missing-hsts,Missing security header: Strict-Transport-Security,Strict-Transport-Security absent from 200 response
+16,dvwa,security_header_audit,missing-csp,Missing security header: Content-Security-Policy,Content-Security-Policy absent from 200 response
+17,dvwa,security_header_audit,missing-x-frame-options,Missing security header: X-Frame-Options,X-Frame-Options absent from 200 response
+18,dvwa,security_header_audit,missing-x-content-type-options,Missing security header: X-Content-Type-Options,X-Content-Type-Options absent from 200 response
+19,dvwa,security_header_audit,missing-referrer-policy,Missing security header: Referrer-Policy,Referrer-Policy absent from 200 response
+20,dvwa,security_header_audit,cookie-missing-httponly,Cookie 'PHPSESSID' set without HttpOnly,Set-Cookie: PHPSESSID=<value redacted>; path=/
+21,dvwa,security_header_audit,cookie-missing-samesite,Cookie 'PHPSESSID' set without SameSite,Set-Cookie: PHPSESSID=<value redacted>; path=/
+22,dvwa,security_header_audit,cookie-missing-httponly,Cookie 'security' set without HttpOnly,Set-Cookie: security=<value redacted>
+23,dvwa,security_header_audit,cookie-missing-samesite,Cookie 'security' set without SameSite,Set-Cookie: security=<value redacted>
+24,dvwa,content_discovery,directory-listing,Directory listing enabled at /config/,"'Index of /config' page lists 2 entries: config.inc.php, config.inc.php.dist"
+25,dvwa,content_discovery,directory-listing,Directory listing enabled at /docs/,"'Index of /docs' page lists 2 entries: DVWA_v1.3.pdf, pdf.html"
+26,dvwa,content_discovery,exposed-setup-page,Setup page /setup.php reachable without authentication,setup page reachable without login; PHP=7.0.30-0+deb9u1; DB user=app; reset button=yes
+27,dvwa,content_discovery,outdated-php,End-of-life PHP 7.0.30-0+deb9u1 (disclosed by /setup.php),PHP version: 7.0.30-0+deb9u1
+28,dvwa,content_discovery,sensitive-file-exposed,Sensitive file /php.ini is publicly readable,readable: ; This file attempts to overwrite the original php.ini file. Doesnt always work. | magic_quotes_gpc = Off | allow_url_fopen on | allow_url_include on

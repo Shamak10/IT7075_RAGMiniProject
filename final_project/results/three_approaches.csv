@@ -1,0 +1,10 @@
+,Stage 1 chain,Stage 2 retrieval,Stage 3 agent
+OWASP / CWE correct,23 / 21 of 28,15 / 13 of 28,see agent report (free text)
+CVEs: claimed / not verifiable,7 / 7,5 / 0,see agent report
+matched by KB entry named,n/a (no sources),20 / 20 of 20 types,see agent report
+grounded in a source,0 (memory only),28/28 (retrieval check),per lookup it chose to make
+model calls,1,1,3
+seconds,20.83,23.24,145.6
+tokens in/out,1820/2615,7291/2519,17551/3037
+who chooses the steps,us (fixed),us (fixed),the model
+human approvals,0,0,6

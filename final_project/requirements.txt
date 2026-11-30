@@ -1,0 +1,15 @@
+# Python 3.12. mcp must stay below 2.0 (FastMCP API).
+mcp==1.30.0
+langchain==1.5.2
+langchain-core==1.8.5
+langchain-openai==1.8.5
+langchain-anthropic==1.7.13
+langchain-mcp-adapters==0.3.2
+langgraph==1.2.24
+sentence-transformers==6.3.0
+python-dotenv==1.2.4
+pandas==3.1.1
+matplotlib==3.11.2
+tabulate==0.10.0
+ipykernel==7.4.0
+nbconvert==7.17.2

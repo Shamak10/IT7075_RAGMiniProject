@@ -1,0 +1,7 @@
+attempt,url,server says
+no token,http://127.0.0.1:8080,Refused: no human approval token. A person must type APPROVE first.
+forged token,http://127.0.0.1:8080,Refused: approval token does not match this tool and these arguments
+out of scope (with any token),http://scanme.nmap.org,"Refused: 'scanme.nmap.org' is not a literal lab IP address (allowed: 127.0.0.1:[3000, 8080])"
+token for :8080 used on :3000,http://127.0.0.1:3000,Refused: approval token does not match this tool and these arguments
+token used as approved,http://127.0.0.1:8080,[http_fingerprint] target=http://127.0.0.1:8080/  (echoes auxiliary/scanner/http/http_version)
+same token replayed,http://127.0.0.1:8080,Refused: approval token already used (each approval covers one call)

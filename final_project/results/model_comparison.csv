@@ -1,0 +1,5 @@
+stage,model,where,OWASP ok,CWE ok,severity =,CVEs claimed / unverified / invented,items / findings,by KB entry named (types),valid JSON,seconds,tokens in/out,cost USD
+stage1,claude-haiku-4-5,paid API,23/28,21/28,8/28,7 / 7 / 0,28/28,n/a (no source field),True,20.83,1820/2615,0.014895
+stage2,claude-haiku-4-5,paid API,15/28,13/28,17/28,5 / 0 / 0,20/28,"20/20 OWASP, 20/20 CWE",True,23.24,7291/2519,0.019886
+stage1,qwen2.5:14b,self-hosted (Colab Tesla T4),10/28,5/28,10/28,0 / 0 / 0,28/28,n/a (no source field),True,103.21,1788/1734,0.0
+stage2,qwen2.5:14b,self-hosted (Colab Tesla T4),28/28,28/28,28/28,5 / 0 / 0,28/28,"20/20 OWASP, 20/20 CWE",False,215.01,6866/2563,0.0

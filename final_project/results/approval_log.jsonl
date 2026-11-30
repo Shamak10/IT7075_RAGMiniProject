@@ -1,0 +1,23 @@
+{"tool": "http_methods_cors_probe", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:22"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "security_header_audit", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "security_header_audit", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "http_methods_cors_probe", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "http_methods_cors_probe", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "content_discovery", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "content_discovery", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:37"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied_no_input", "detail": "StdinNotImplementedError", "time": "2026-11-30 11:17:39"}
+{"tool": "http_methods_cors_probe", "args": {"url": "http://127.0.0.1:3000"}, "decision": "approved", "time": "2026-11-30 11:18:44"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:3000"}, "decision": "approved", "time": "2026-11-30 11:19:19"}
+{"tool": "http_fingerprint", "args": {"url": "http://127.0.0.1:8080"}, "decision": "approved", "time": "2026-11-30 11:19:24"}
+{"tool": "security_header_audit", "args": {"url": "http://127.0.0.1:3000"}, "decision": "approved", "time": "2026-11-30 11:19:28"}
+{"tool": "security_header_audit", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied", "typed": "Approve", "time": "2026-11-30 11:19:37"}
+{"tool": "http_methods_cors_probe", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied", "typed": "Approve", "time": "2026-11-30 11:19:43"}
+{"tool": "http_methods_cors_probe", "args": {"url": "http://127.0.0.1:8080"}, "decision": "denied", "typed": "approve", "time": "2026-11-30 11:19:48"}
+{"tool": "content_discovery", "args": {"url": "http://127.0.0.1:3000"}, "decision": "denied", "typed": "Approve", "time": "2026-11-30 11:20:08"}
+{"tool": "content_discovery", "args": {"url": "http://127.0.0.1:8080"}, "decision": "approved", "time": "2026-11-30 11:20:20"}
+{"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:3000"}, "decision": "approved", "time": "2026-11-30 11:20:36"}
+{"tool": "error_disclosure_probe", "args": {"url": "http://127.0.0.1:8080"}, "decision": "approved", "time": "2026-11-30 11:20:41"}
