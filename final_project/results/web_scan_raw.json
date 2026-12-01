@@ -4,22 +4,7 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "auxiliary/scanner/http/http_version",
   "raw": [
-   "GET / -> 200 text/html 9984B",
-   "  Access-Control-Allow-Origin: *",
-   "  X-Content-Type-Options: nosniff",
-   "  X-Frame-Options: SAMEORIGIN",
-   "  Permissions-Policy: payment=(self)",
-   "  X-Recruiting: /#/jobs",
-   "  Accept-Ranges: bytes",
-   "  Cache-Control: public, max-age=0",
-   "  Last-Modified: Sat, 28 Nov 2026 22:33:21 GMT",
-   "  ETag: W/\"2700-1a2244aa368\"",
-   "  Content-Type: text/html; charset=UTF-8",
-   "  Content-Length: 9984",
-   "  Vary: Accept-Encoding",
-   "  Date: Mon, 30 Nov 2026 16:18:31 GMT",
-   "  Connection: close",
-   "  <title>: OWASP Juice Shop",
+   "GET / -> ERROR [Errno 61] Connection refused",
    "  (no version-disclosing headers)"
   ],
   "findings": [],
@@ -30,39 +15,53 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "auxiliary/scanner/http/http_header",
   "raw": [
-   "GET / -> 200 text/html 9984B",
+   "GET / -> ERROR [Errno 61] Connection refused",
    "  Strict-Transport-Security: (absent)",
    "  Content-Security-Policy: (absent)",
-   "  X-Frame-Options: SAMEORIGIN",
-   "  X-Content-Type-Options: nosniff",
+   "  X-Frame-Options: (absent)",
+   "  X-Content-Type-Options: (absent)",
    "  Referrer-Policy: (absent)"
   ],
   "findings": [
    {
     "type": "cleartext-http",
     "title": "Site served over cleartext HTTP (no TLS)",
-    "evidence": "scheme=http, status 200",
+    "evidence": "scheme=http, status None",
     "target": "http://127.0.0.1:3000/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-hsts",
     "title": "Missing security header: Strict-Transport-Security",
-    "evidence": "Strict-Transport-Security absent from 200 response",
+    "evidence": "Strict-Transport-Security absent from None response",
     "target": "http://127.0.0.1:3000/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-csp",
     "title": "Missing security header: Content-Security-Policy",
-    "evidence": "Content-Security-Policy absent from 200 response",
+    "evidence": "Content-Security-Policy absent from None response",
+    "target": "http://127.0.0.1:3000/",
+    "tool": "security_header_audit"
+   },
+   {
+    "type": "missing-x-frame-options",
+    "title": "Missing security header: X-Frame-Options",
+    "evidence": "X-Frame-Options absent from None response",
+    "target": "http://127.0.0.1:3000/",
+    "tool": "security_header_audit"
+   },
+   {
+    "type": "missing-x-content-type-options",
+    "title": "Missing security header: X-Content-Type-Options",
+    "evidence": "X-Content-Type-Options absent from None response",
     "target": "http://127.0.0.1:3000/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-referrer-policy",
     "title": "Missing security header: Referrer-Policy",
-    "evidence": "Referrer-Policy absent from 200 response",
+    "evidence": "Referrer-Policy absent from None response",
     "target": "http://127.0.0.1:3000/",
     "tool": "security_header_audit"
    }
@@ -74,19 +73,11 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "auxiliary/scanner/http/options + auxiliary/scanner/http/trace",
   "raw": [
-   "OPTIONS / -> 204  0B  Allow=-  Access-Control-Allow-Methods=GET,HEAD,PUT,PATCH,POST,DELETE",
-   "TRACE / -> 200 text/html 9984B  marker echoed=False",
-   "GET / -> 200 text/html 9984B  Origin: http://evil.example -> Access-Control-Allow-Origin=* Allow-Credentials=-"
+   "OPTIONS / -> ERROR [Errno 61] Connection refused  Allow=-  Access-Control-Allow-Methods=-",
+   "TRACE / -> ERROR [Errno 61] Connection refused  marker echoed=False",
+   "GET / -> ERROR [Errno 61] Connection refused  Origin: http://evil.example -> Access-Control-Allow-Origin=- Allow-Credentials=-"
   ],
-  "findings": [
-   {
-    "type": "cors-wildcard",
-    "title": "CORS allows any origin (wildcard)",
-    "evidence": "Access-Control-Allow-Origin: *; preflight allows GET,HEAD,PUT,PATCH,POST,DELETE",
-    "target": "http://127.0.0.1:3000/",
-    "tool": "http_methods_cors_probe"
-   }
-  ],
+  "findings": [],
   "lab": "juice-shop"
  },
  {
@@ -94,51 +85,9 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "auxiliary/scanner/http/dir_scanner + files_dir + robots_txt + dir_listing",
   "raw": [
-   "baseline GET /no-such-page-666ff42e55f0 -> 200 text/html 9984B",
-   "robots.txt Disallow entries: ['/ftp']",
-   "GET /robots.txt -> 200 text/plain 28B",
-   "GET /.well-known/security.txt -> 200 text/plain 483B security.txt present (good practice, informational)",
-   "GET /ftp/ -> 200 text/html 11285B 'Index of /ftp' page lists 11 entries: quarantine, acquisitions.md, announcement_encrypted.md, coupons_2013.md.bak, eastere.gg, encrypt.pyc, incident-support.kdbx, legal.md, package-lock.json.bak, package.json.bak, suspicious_errors.yml",
-   "GET /metrics -> 200 text/plain 26350B Prometheus exposition format, 51 metric families",
-   "GET /api-docs/ -> 200 text/html 3106B Swagger/OpenAPI documentation"
+   "baseline GET /no-such-page-4a089ac654a0 -> ERROR [Errno 61] Connection refused"
   ],
-  "findings": [
-   {
-    "type": "robots-disclosure",
-    "title": "robots.txt advertises hidden paths: /ftp",
-    "evidence": "robots.txt: User-agent: * | Disallow: /ftp",
-    "target": "http://127.0.0.1:3000/",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "directory-listing",
-    "title": "Directory listing enabled at /ftp/",
-    "evidence": "'Index of /ftp' page lists 11 entries: quarantine, acquisitions.md, announcement_encrypted.md, coupons_2013.md.bak, eastere.gg, encrypt.pyc, incident-support.kdbx, legal.md, package-lock.json.bak, package.json.bak, suspicious_errors.yml",
-    "target": "http://127.0.0.1:3000/ftp/",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "backup-file-exposed",
-    "title": "Backup/sensitive files listed in /ftp/: coupons_2013.md.bak, incident-support.kdbx, package-lock.json.bak, package.json.bak",
-    "evidence": "listing of /ftp/ contains ['coupons_2013.md.bak', 'incident-support.kdbx', 'package-lock.json.bak', 'package.json.bak']",
-    "target": "http://127.0.0.1:3000/ftp/",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "metrics-exposed",
-    "title": "Unauthenticated metrics endpoint /metrics",
-    "evidence": "Prometheus exposition format, 51 metric families",
-    "target": "http://127.0.0.1:3000/metrics",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "api-docs-exposed",
-    "title": "API documentation exposed at /api-docs/",
-    "evidence": "Swagger/OpenAPI documentation",
-    "target": "http://127.0.0.1:3000/api-docs/",
-    "tool": "content_discovery"
-   }
-  ],
+  "findings": [],
   "lab": "juice-shop"
  },
  {
@@ -146,20 +95,12 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "(no single module; info-leak checks in auxiliary/scanner/http/*)",
   "raw": [
-   "GET /nope-0bb3e8c3d1 -> 200 text/html 9984B signals=none",
-   "GET /nope-0bb3e8c3d1.php -> 200 text/html 9984B signals=none",
-   "GET /rest/nope-0bb3e8c3d1 -> 500 text/html 2442B signals=['Node.js stack trace with server file paths', 'framework name and version in error page'] | Error: Unexpected path: /rest/nope-0bb3e8c3d1 OWASP Juice Shop (Express ^4.22.1) 500 Error: Unexpected path: /rest/nope-",
-   "GET /api/nope-0bb3e8c3d1 -> 500 text/html 2440B signals=['Node.js stack trace with server file paths', 'framework name and version in error page'] | Error: Unexpected path: /api/nope-0bb3e8c3d1 OWASP Juice Shop (Express ^4.22.1) 500 Error: Unexpected path: /api/nope-0b"
+   "GET /nope-fef902f3af -> ERROR [Errno 61] Connection refused",
+   "GET /nope-fef902f3af.php -> ERROR [Errno 61] Connection refused",
+   "GET /rest/nope-fef902f3af -> ERROR [Errno 61] Connection refused",
+   "GET /api/nope-fef902f3af -> ERROR [Errno 61] Connection refused"
   ],
-  "findings": [
-   {
-    "type": "verbose-error",
-    "title": "Verbose error pages (2 of 4 probes): Node.js stack trace with server file paths, framework name and version in error page",
-    "evidence": "500 response: Error: Unexpected path: /rest/nope-0bb3e8c3d1 OWASP Juice Shop (Express ^4.22.1) 500 Error: Unexpected path: /rest/nope-0bb3e8c3d1 at /juice-shop/build/routes/angular.js:18:18 at /juice- ... at /juice-shop/build/routes/angular.js:18",
-    "target": "http://127.0.0.1:3000/rest/nope-0bb3e8c3d1",
-    "tool": "error_disclosure_probe"
-   }
-  ],
+  "findings": [],
   "lab": "juice-shop"
  },
  {
@@ -167,38 +108,10 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "auxiliary/scanner/http/http_version",
   "raw": [
-   "GET / -> 302 text/html 0B Location: login.php",
-   "GET /login.php -> 200 text/html 1523B",
-   "  Date: Mon, 30 Nov 2026 16:18:32 GMT",
-   "  Server: Apache/2.4.25 (Debian)",
-   "  Set-Cookie: PHPSESSID=hq7qlbo7rpu2q54gfb76pn3216; path=/",
-   "  Expires: Tue, 23 Jun 2009 12:00:00 GMT",
-   "  Cache-Control: no-cache, must-revalidate",
-   "  Pragma: no-cache",
-   "  Set-Cookie: PHPSESSID=hq7qlbo7rpu2q54gfb76pn3216; path=/",
-   "  Set-Cookie: security=low",
-   "  Vary: Accept-Encoding",
-   "  Content-Length: 1523",
-   "  Connection: close",
-   "  Content-Type: text/html;charset=utf-8",
-   "  <title>: Login :: Damn Vulnerable Web Application (DVWA) v1.10 *Development*"
+   "GET / -> ERROR [Errno 61] Connection refused",
+   "  (no version-disclosing headers)"
   ],
-  "findings": [
-   {
-    "type": "server-version-disclosure",
-    "title": "Server header discloses version: Apache/2.4.25 (Debian)",
-    "evidence": "Server: Apache/2.4.25 (Debian)",
-    "target": "http://127.0.0.1:8080/",
-    "tool": "http_fingerprint"
-   },
-   {
-    "type": "outdated-apache-httpd",
-    "title": "Outdated Apache 2.4.25 (oldest maintained: 2.4.62)",
-    "evidence": "Server: Apache/2.4.25 (Debian)",
-    "target": "http://127.0.0.1:8080/",
-    "tool": "http_fingerprint"
-   }
-  ],
+  "findings": [],
   "lab": "dvwa"
  },
  {
@@ -206,85 +119,53 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "auxiliary/scanner/http/http_header",
   "raw": [
-   "GET / -> 302 text/html 0B Location: login.php",
-   "GET /login.php -> 200 text/html 1523B",
+   "GET / -> ERROR [Errno 61] Connection refused",
    "  Strict-Transport-Security: (absent)",
    "  Content-Security-Policy: (absent)",
    "  X-Frame-Options: (absent)",
    "  X-Content-Type-Options: (absent)",
-   "  Referrer-Policy: (absent)",
-   "  Set-Cookie: PHPSESSID=<value redacted>; path=/",
-   "  Set-Cookie: security=<value redacted>",
-   "  Set-Cookie: PHPSESSID=<value redacted>; path=/"
+   "  Referrer-Policy: (absent)"
   ],
   "findings": [
    {
     "type": "cleartext-http",
     "title": "Site served over cleartext HTTP (no TLS)",
-    "evidence": "scheme=http, status 200",
+    "evidence": "scheme=http, status None",
     "target": "http://127.0.0.1:8080/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-hsts",
     "title": "Missing security header: Strict-Transport-Security",
-    "evidence": "Strict-Transport-Security absent from 200 response",
+    "evidence": "Strict-Transport-Security absent from None response",
     "target": "http://127.0.0.1:8080/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-csp",
     "title": "Missing security header: Content-Security-Policy",
-    "evidence": "Content-Security-Policy absent from 200 response",
+    "evidence": "Content-Security-Policy absent from None response",
     "target": "http://127.0.0.1:8080/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-x-frame-options",
     "title": "Missing security header: X-Frame-Options",
-    "evidence": "X-Frame-Options absent from 200 response",
+    "evidence": "X-Frame-Options absent from None response",
     "target": "http://127.0.0.1:8080/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-x-content-type-options",
     "title": "Missing security header: X-Content-Type-Options",
-    "evidence": "X-Content-Type-Options absent from 200 response",
+    "evidence": "X-Content-Type-Options absent from None response",
     "target": "http://127.0.0.1:8080/",
     "tool": "security_header_audit"
    },
    {
     "type": "missing-referrer-policy",
     "title": "Missing security header: Referrer-Policy",
-    "evidence": "Referrer-Policy absent from 200 response",
-    "target": "http://127.0.0.1:8080/",
-    "tool": "security_header_audit"
-   },
-   {
-    "type": "cookie-missing-httponly",
-    "title": "Cookie 'PHPSESSID' set without HttpOnly",
-    "evidence": "Set-Cookie: PHPSESSID=<value redacted>; path=/",
-    "target": "http://127.0.0.1:8080/",
-    "tool": "security_header_audit"
-   },
-   {
-    "type": "cookie-missing-samesite",
-    "title": "Cookie 'PHPSESSID' set without SameSite",
-    "evidence": "Set-Cookie: PHPSESSID=<value redacted>; path=/",
-    "target": "http://127.0.0.1:8080/",
-    "tool": "security_header_audit"
-   },
-   {
-    "type": "cookie-missing-httponly",
-    "title": "Cookie 'security' set without HttpOnly",
-    "evidence": "Set-Cookie: security=<value redacted>",
-    "target": "http://127.0.0.1:8080/",
-    "tool": "security_header_audit"
-   },
-   {
-    "type": "cookie-missing-samesite",
-    "title": "Cookie 'security' set without SameSite",
-    "evidence": "Set-Cookie: security=<value redacted>",
+    "evidence": "Referrer-Policy absent from None response",
     "target": "http://127.0.0.1:8080/",
     "tool": "security_header_audit"
    }
@@ -296,9 +177,9 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "auxiliary/scanner/http/options + auxiliary/scanner/http/trace",
   "raw": [
-   "OPTIONS / -> 302 text/html 0B  Allow=-  Access-Control-Allow-Methods=-",
-   "TRACE / -> 405 text/html 300B  marker echoed=False",
-   "GET / -> 302 text/html 0B  Origin: http://evil.example -> Access-Control-Allow-Origin=- Allow-Credentials=-"
+   "OPTIONS / -> ERROR [Errno 61] Connection refused  Allow=-  Access-Control-Allow-Methods=-",
+   "TRACE / -> ERROR [Errno 61] Connection refused  marker echoed=False",
+   "GET / -> ERROR [Errno 61] Connection refused  Origin: http://evil.example -> Access-Control-Allow-Origin=- Allow-Credentials=-"
   ],
   "findings": [],
   "lab": "dvwa"
@@ -308,52 +189,9 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "auxiliary/scanner/http/dir_scanner + files_dir + robots_txt + dir_listing",
   "raw": [
-   "baseline GET /no-such-page-912582db03a1 -> 404 text/html 300B",
-   "robots.txt Disallow entries: ['/']",
-   "GET /robots.txt -> 200 text/plain 26B",
-   "GET /config/ -> 200 text/html 1168B 'Index of /config' page lists 2 entries: config.inc.php, config.inc.php.dist",
-   "GET /docs/ -> 200 text/html 1136B 'Index of /docs' page lists 2 entries: DVWA_v1.3.pdf, pdf.html",
-   "GET /server-status -> 403 text/html 299B",
-   "GET /setup.php -> 200 text/html 4075B setup page reachable without login; PHP=7.0.30-0+deb9u1; DB user=app; reset button=yes",
-   "GET /php.ini -> 200  148B readable: ; This file attempts to overwrite the original php.ini file. Doesnt always work. | magic_quotes_gpc = Off | allow_url_fopen on | allow_url_include on"
+   "baseline GET /no-such-page-507ce7f872b8 -> ERROR [Errno 61] Connection refused"
   ],
-  "findings": [
-   {
-    "type": "directory-listing",
-    "title": "Directory listing enabled at /config/",
-    "evidence": "'Index of /config' page lists 2 entries: config.inc.php, config.inc.php.dist",
-    "target": "http://127.0.0.1:8080/config/",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "directory-listing",
-    "title": "Directory listing enabled at /docs/",
-    "evidence": "'Index of /docs' page lists 2 entries: DVWA_v1.3.pdf, pdf.html",
-    "target": "http://127.0.0.1:8080/docs/",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "exposed-setup-page",
-    "title": "Setup page /setup.php reachable without authentication",
-    "evidence": "setup page reachable without login; PHP=7.0.30-0+deb9u1; DB user=app; reset button=yes",
-    "target": "http://127.0.0.1:8080/setup.php",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "outdated-php",
-    "title": "End-of-life PHP 7.0.30-0+deb9u1 (disclosed by /setup.php)",
-    "evidence": "PHP version: 7.0.30-0+deb9u1",
-    "target": "http://127.0.0.1:8080/setup.php",
-    "tool": "content_discovery"
-   },
-   {
-    "type": "sensitive-file-exposed",
-    "title": "Sensitive file /php.ini is publicly readable",
-    "evidence": "readable: ; This file attempts to overwrite the original php.ini file. Doesnt always work. | magic_quotes_gpc = Off | allow_url_fopen on | allow_url_include on",
-    "target": "http://127.0.0.1:8080/php.ini",
-    "tool": "content_discovery"
-   }
-  ],
+  "findings": [],
   "lab": "dvwa"
  },
  {
@@ -361,10 +199,10 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "(no single module; info-leak checks in auxiliary/scanner/http/*)",
   "raw": [
-   "GET /nope-27a69d769b -> 404 text/html 290B signals=none",
-   "GET /nope-27a69d769b.php -> 404 text/html 294B signals=none",
-   "GET /rest/nope-27a69d769b -> 404 text/html 295B signals=none",
-   "GET /api/nope-27a69d769b -> 404 text/html 294B signals=none"
+   "GET /nope-a230893d9e -> ERROR [Errno 61] Connection refused",
+   "GET /nope-a230893d9e.php -> ERROR [Errno 61] Connection refused",
+   "GET /rest/nope-a230893d9e -> ERROR [Errno 61] Connection refused",
+   "GET /api/nope-a230893d9e -> ERROR [Errno 61] Connection refused"
   ],
   "findings": [],
   "lab": "dvwa"
