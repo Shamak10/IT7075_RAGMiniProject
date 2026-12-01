@@ -8,3 +8,8 @@ __pycache__/
 
 # per-run server log
 results/recon_server_stderr.log
+
+# local runs of hosted_model_colab.ipynb (copy the outputs into results/ by hand)
+ollama.log
+/hosted_outputs.json
+/hosted_outputs_service.json
