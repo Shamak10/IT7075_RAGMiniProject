@@ -85,7 +85,7 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "auxiliary/scanner/http/dir_scanner + files_dir + robots_txt + dir_listing",
   "raw": [
-   "baseline GET /no-such-page-4a089ac654a0 -> ERROR [Errno 61] Connection refused"
+   "baseline GET /no-such-page-96a10c57324a -> ERROR [Errno 61] Connection refused"
   ],
   "findings": [],
   "lab": "juice-shop"
@@ -95,10 +95,10 @@
   "target": "http://127.0.0.1:3000/",
   "metasploit_echo": "(no single module; info-leak checks in auxiliary/scanner/http/*)",
   "raw": [
-   "GET /nope-fef902f3af -> ERROR [Errno 61] Connection refused",
-   "GET /nope-fef902f3af.php -> ERROR [Errno 61] Connection refused",
-   "GET /rest/nope-fef902f3af -> ERROR [Errno 61] Connection refused",
-   "GET /api/nope-fef902f3af -> ERROR [Errno 61] Connection refused"
+   "GET /nope-87a37ed497 -> ERROR [Errno 61] Connection refused",
+   "GET /nope-87a37ed497.php -> ERROR [Errno 61] Connection refused",
+   "GET /rest/nope-87a37ed497 -> ERROR [Errno 61] Connection refused",
+   "GET /api/nope-87a37ed497 -> ERROR [Errno 61] Connection refused"
   ],
   "findings": [],
   "lab": "juice-shop"
@@ -189,7 +189,7 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "auxiliary/scanner/http/dir_scanner + files_dir + robots_txt + dir_listing",
   "raw": [
-   "baseline GET /no-such-page-507ce7f872b8 -> ERROR [Errno 61] Connection refused"
+   "baseline GET /no-such-page-1ce7e61a653b -> ERROR [Errno 61] Connection refused"
   ],
   "findings": [],
   "lab": "dvwa"
@@ -199,10 +199,10 @@
   "target": "http://127.0.0.1:8080/",
   "metasploit_echo": "(no single module; info-leak checks in auxiliary/scanner/http/*)",
   "raw": [
-   "GET /nope-a230893d9e -> ERROR [Errno 61] Connection refused",
-   "GET /nope-a230893d9e.php -> ERROR [Errno 61] Connection refused",
-   "GET /rest/nope-a230893d9e -> ERROR [Errno 61] Connection refused",
-   "GET /api/nope-a230893d9e -> ERROR [Errno 61] Connection refused"
+   "GET /nope-ddd5f60b1f -> ERROR [Errno 61] Connection refused",
+   "GET /nope-ddd5f60b1f.php -> ERROR [Errno 61] Connection refused",
+   "GET /rest/nope-ddd5f60b1f -> ERROR [Errno 61] Connection refused",
+   "GET /api/nope-ddd5f60b1f -> ERROR [Errno 61] Connection refused"
   ],
   "findings": [],
   "lab": "dvwa"
